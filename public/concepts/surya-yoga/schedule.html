@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/laila-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/mukta-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,15 +24,17 @@
 
 <section class="night plan-top"><div class="wrap">
 <div><h1>Class schedule</h1><p class="lead">Find a class, then save your spot. All times are El Paso time.</p></div>
-<div class="picks" hidden><label>Class<select id="by-class"></select></label><label>Teacher<select id="by-teacher"></select></label></div>
+<div class="picks"><label>Class<select id="by-class" disabled><option value="">All classes</option></select></label><label>Teacher<select id="by-teacher" disabled><option value="">All teachers</option></select></label></div>
 </div></section>
-<div class="week night" hidden><div class="wrap">
-<button class="step" data-step="-1" aria-label="Earlier week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<noscript><style>.picks,.week{display:none!important}</style></noscript>
+<div class="week night"><div class="wrap">
+<button class="step" data-step="-1" disabled aria-label="Earlier week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div class="days" role="group" aria-label="Jump to a day"></div>
-<button class="step" data-step="1" aria-label="Later week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="step" data-step="1" disabled aria-label="Later week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div></div>
 <section class="plan"><div class="wrap">
-<div class="live" id="plan" data-classic="https://clients.mindbodyonline.com/classic/ws?studioid=136736&amp;stype=-7&amp;sView=week" aria-live="polite"><div class="wait"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><noscript><p>The live schedule needs JavaScript. You can also <a href="https://clients.mindbodyonline.com/classic/ws?studioid=136736&amp;stype=-7&amp;sView=week">see it on Mindbody</a> or call <a href="tel:+19156005965">915-600-5965</a>.</p></noscript></div>
+<p class="status" role="status"></p>
+<div class="live" id="plan" data-classic="https://clients.mindbodyonline.com/classic/ws?studioid=136736&amp;stype=-7&amp;sView=week"><div class="wait"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><noscript><p>The live schedule needs JavaScript. You can also <a href="https://clients.mindbodyonline.com/classic/ws?studioid=136736&amp;stype=-7&amp;sView=week">see it on Mindbody</a> or call <a href="tel:+19156005965">915-600-5965</a>.</p></noscript></div>
 <p class="mid small plan-note">Booking opens Surya Yoga’s sign-in page, where you finish with your studio account. Please cancel at least 30 minutes ahead, or you’ll lose your drop-in or a class from your pack. New here? <a href="rates.html">Start with a week for $30</a>.</p>
 </div></section>
 </main>
@@ -46,7 +48,7 @@
 <div class="fine"><div class="wrap"><span>© Surya Yoga. All rights reserved.</span><a href="retreat-terms.html">Retreat terms</a><span class="by">Concept by <a href="https://mauitinevra.com">Maui Tinevra</a></span></div></div>
 </footer>
 
-<script src="assets/site.js" defer></script>
-<script src="assets/schedule.js?v=1" defer></script>
+<script src="assets/site.js?v=2" defer></script>
+<script src="assets/schedule.js?v=2" defer></script>
 </body>
 </html>

@@ -6,7 +6,8 @@ const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(t
 const fmt=o=>new Intl.DateTimeFormat('en-US',{timeZone:TZ,...o});
 const keyOf=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(d);
 const noon=k=>new Date(k+'T19:00:00Z'),plus=(k,n)=>keyOf(new Date(+noon(k)+n*864e5));
-const clock=fmt({hour:'numeric',minute:'2-digit'}),dayName=fmt({weekday:'long'}),short=fmt({weekday:'short'}),date=fmt({month:'long',day:'numeric'}),num=fmt({day:'numeric'});
+const clock=fmt({hour:'numeric',minute:'2-digit'}),dayName=fmt({weekday:'long'}),short=fmt({weekday:'short'}),date=fmt({month:'long',day:'numeric'}),num=fmt({day:'numeric'}),month=fmt({month:'long'});
+const status=document.querySelector('.status'),say=t=>{if(status)status.textContent=t};
 
 function slot(c,withDay){
   const when=new Date(c.start),first=c.teacher.split(' ')[0].toLowerCase();
@@ -35,6 +36,7 @@ function slot(c,withDay){
 
 let today=keyOf(new Date()),all=[],through=today,start=today;
 const fail=()=>{
+  say('The class times could not be loaded.');
   const p=el('p',{className:'lead',textContent:'We couldn’t load the class times just now. Please try again in a minute, or call the studio at '},el('a',{href:'tel:+19156005965',textContent:'915-600-5965'}),'.');
   const again=el('button',{className:'btn',type:'button',textContent:'Try again'});
   again.addEventListener('click',()=>{again.disabled=true;load()});
@@ -69,9 +71,11 @@ function draw(){
     groups.push(el('div',{className:'none'},el('p',{className:'lead',textContent:filtered?'Nothing matches in these seven days. Try the next week, or show every class.':'No classes are listed for these seven days.'}),filtered?b:null));
   }
   box.replaceChildren(...groups);
+  const count=list.filter(c=>ks.includes(c.day)).length;
+  say(`${count} ${count===1?'class':'classes'} shown, ${date.format(noon(ks[0]))} to ${date.format(noon(ks.at(-1)))}`);
   wk.querySelector('.days').replaceChildren(...ks.map(k=>{
     const b=el('button',{type:'button',disabled:!list.some(c=>c.day===k)},short.format(noon(k)),el('b',{textContent:num.format(noon(k))}));
-    b.dataset.day=k;b.setAttribute('aria-label',dayName.format(noon(k))+', '+date.format(noon(k)));
+    b.dataset.day=k;b.setAttribute('aria-label',`${short.format(noon(k))} ${num.format(noon(k))}, ${month.format(noon(k))}`);
     b.addEventListener('click',()=>{jumping=Date.now()+900;mark(k);box.querySelector(`[data-day="${k}"]`).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
     return b;
   }));
@@ -109,7 +113,9 @@ async function load(){
     return;
   }
   options(byClass,'All classes',all.map(c=>c.name));options(byTeacher,'All teachers',all.map(c=>c.teacher));
-  wk.hidden=picks.hidden=false;draw();
+  byClass.disabled=byTeacher.disabled=false;draw();
 }
+// The day strip is there from the start, so nothing jumps when the classes arrive.
+if(wk)wk.querySelector('.days').replaceChildren(...Array.from({length:7},(_,i)=>plus(today,i)).map(k=>el('button',{type:'button',disabled:true},short.format(noon(k)),el('b',{textContent:num.format(noon(k))}))));
 load();
 })();

@@ -3,12 +3,15 @@
 @font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(fonts/mukta-400.woff2) format("woff2")}
 @font-face{font-family:Mukta;font-weight:500;font-display:swap;src:url(fonts/mukta-500.woff2) format("woff2")}
 @font-face{font-family:Mukta;font-weight:700;font-display:swap;src:url(fonts/mukta-700.woff2) format("woff2")}
+/* stand-ins sized like Mukta and Laila, so text doesn't reflow when the real fonts arrive */
+@font-face{font-family:"Mukta Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:94%;ascent-override:120%;descent-override:56%;line-gap-override:0%}
+@font-face{font-family:"Laila Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:107%;ascent-override:102.6%;descent-override:42.3%;line-gap-override:0%}
 :root{--night:#2a0f2f;--night-2:#3c1a42;--magenta:#a8126f;--magenta-d:#850c57;--gold:#f8ab22;--haze:#f7f0f7;--line:#e6d8e6;--ink:#2b1a2d;--mid:#67556a;--paper:#fff;--on-night:#eadbea;--gut:clamp(20px,5vw,72px);--sec:clamp(64px,9vw,128px)}
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
-body{margin:0;font:400 1.09rem/1.65 Mukta,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;font:400 1.09rem/1.65 Mukta,"Mukta Stand-in",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 img{max-width:100%;height:auto;display:block}
-h1,h2,h3{font-family:Laila,Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Laila,"Laila Stand-in",Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.6rem,6.2vw,5.4rem);letter-spacing:-.02em}
 h2{font-size:clamp(2rem,3.9vw,3.4rem);letter-spacing:-.012em}
 h3{font-size:1.4rem;line-height:1.25}
@@ -44,12 +47,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav .btn{white-space:nowrap;min-height:44px;padding:8px 22px}
 .burger{display:none}
 @media(max-width:1260px){
- .burger{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px;background:none;border:0;font:700 1.05rem Mukta,sans-serif;color:var(--ink);cursor:pointer}
+ .burger{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px;background:none;border:0;font:700 1.05rem Mukta,"Mukta Stand-in",sans-serif;color:var(--ink);cursor:pointer}
  .burger i{width:24px;height:12px;border-block:2.5px solid var(--magenta);transition:height .2s}
  .burger[aria-expanded=true] i{height:2.5px;border-bottom:0}
  .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 24px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(42,15,47,.35);max-height:calc(100vh - 76px);overflow:auto}
  .nav.open{display:flex}
- .nav a:not(.btn){font:500 1.35rem Laila,serif;padding:13px 0;border-bottom:1px solid var(--line)}
+ .nav a:not(.btn){font:500 1.35rem Laila,"Laila Stand-in",serif;padding:13px 0;border-bottom:1px solid var(--line)}
  .nav a[aria-current]:not(.btn){color:var(--magenta)}
  .nav .btn{margin-top:20px;min-height:52px}
 }
@@ -95,19 +98,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .sky svg{display:block;width:100%;overflow:visible}
 .sky .disc{transition:transform .8s cubic-bezier(.3,.8,.3,1)}
 .stops{display:grid;grid-template-columns:repeat(5,1fr);max-width:1240px;margin:0 auto;gap:8px}
-.stops button{background:none;border:0;border-top:2px solid var(--night-2);color:var(--on-night);font:500 1.1rem/1.3 Mukta,sans-serif;padding:16px 6px;cursor:pointer;transition:color .2s,border-color .2s}
+.stops button{background:none;border:0;border-top:2px solid var(--night-2);color:var(--on-night);font:500 1.1rem/1.3 Mukta,"Mukta Stand-in",sans-serif;padding:16px 6px;cursor:pointer;transition:color .2s,border-color .2s}
 .stops button:hover{color:#fff}
 .stops button[aria-selected=true]{color:var(--gold);border-color:var(--gold)}
 .panel{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;padding-top:40px;min-height:250px;align-content:start}
 .panel[hidden]{display:none}
 .panel h3{margin-bottom:.35em}
 .panel .lv{color:var(--gold);font-weight:500;margin:0 0 .4em}
-@media(max-width:800px){.stops{display:flex;overflow-x:auto;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);scrollbar-width:none}.stops button{flex:none;padding:14px 12px;min-height:50px}.panel{grid-template-columns:1fr;padding-top:28px;min-height:0}.sky{margin-top:16px}}
+@media(max-width:800px){.stops{grid-template-columns:repeat(6,1fr);gap:4px 8px}.stops button{grid-column:span 2;padding:12px 2px;min-height:50px;line-height:1.25}.stops button:nth-child(n+4){grid-column:span 3}.panel{grid-template-columns:1fr;padding-top:28px;min-height:0}.sky{margin-top:16px}}
 /* offers */
 .offers{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
 .offers>div{padding:32px 32px 32px 0}
 .offers>div+div{border-left:1px solid var(--line);padding-left:32px}
-.price{font:500 clamp(2.8rem,5vw,4.4rem)/1 Laila,serif;color:var(--magenta);display:block;margin-bottom:12px}
+.price{font:500 clamp(2.8rem,5vw,4.4rem)/1 Laila,"Laila Stand-in",serif;color:var(--magenta);display:block;margin-bottom:12px}
 @media(max-width:700px){.offers{grid-template-columns:1fr}.offers>div,.offers>div+div{display:flex;align-items:center;gap:20px;padding:18px 0;border-left:0}.offers>div+div{border-top:1px solid var(--line)}.price{margin:0;min-width:3em;font-size:2.6rem}}
 /* strip */
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--gut) 14px;scrollbar-color:var(--magenta) var(--line);scrollbar-width:thin}
@@ -132,8 +135,8 @@ details[open] summary{margin-bottom:8px}
 .rows li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
 .night .rows li{border-color:var(--night-2)}
 .rows li:last-child{border-bottom:1px solid var(--line)}.night .rows li:last-child{border-color:var(--night-2)}
-.rows b{font:500 1.3rem/1.3 Laila,serif}
-.rows span.n{font:500 1.5rem/1.2 Laila,serif;color:var(--magenta);white-space:nowrap}
+.rows b{font:500 1.3rem/1.3 Laila,"Laila Stand-in",serif}
+.rows span.n{font:500 1.5rem/1.2 Laila,"Laila Stand-in",serif;color:var(--magenta);white-space:nowrap}
 .rows small{grid-column:1/-1;font-size:.97rem;color:var(--mid)}
 .trips a{display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:baseline;text-decoration:none}
 .trips li{grid-template-columns:1.2fr 1fr auto;padding:20px 0}
@@ -153,18 +156,20 @@ details[open] summary{margin-bottom:8px}
 .tick{columns:2;gap:48px;padding-left:1.1em;margin:0}.tick li{break-inside:avoid;padding:4px 0}.tick li::marker{color:var(--gold)}
 @media(max-width:600px){.tick{columns:1}}
 /* live schedule */
+.status{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.days{min-height:77px}.picks select:disabled{opacity:.6;cursor:default}
 .plan-top{padding-block:clamp(40px,5.5vw,80px) clamp(24px,3vw,40px)}
 .plan-top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
 .plan-top h1{font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:.25em}
 .picks{display:flex;flex-wrap:wrap;gap:12px}.picks[hidden]{display:none}
 .picks label{display:grid;gap:4px;font-size:.95rem}
-.picks select{appearance:none;font:500 1.05rem Mukta,sans-serif;color:#fff;min-height:48px;min-width:200px;padding:8px 42px 8px 16px;border:1.5px solid #8b6a90;border-radius:10px;cursor:pointer;background:var(--night-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f8ab22' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center/12px}
+.picks select{appearance:none;font:500 1.05rem Mukta,"Mukta Stand-in",sans-serif;color:#fff;min-height:48px;min-width:200px;padding:8px 42px 8px 16px;border:1.5px solid #8b6a90;border-radius:10px;cursor:pointer;background:var(--night-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f8ab22' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center/12px}
 .picks select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .week{position:sticky;top:76px;margin-top:-1px;z-index:20;padding-block:10px 14px}.week[hidden]{display:none}
 .week .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(4px,1.5vw,20px)}
 .days{display:grid;grid-template-columns:repeat(7,1fr)}
-.days button{display:grid;justify-items:center;gap:3px;padding:4px 0;background:none;border:0;color:var(--on-night);font:500 .95rem/1.2 Mukta,sans-serif;cursor:pointer}
-.days b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:500 1.35rem/1 Laila,serif;padding-top:3px;color:#fff;transition:background .2s,color .2s}
+.days button{display:grid;justify-items:center;gap:3px;padding:4px 0;background:none;border:0;color:var(--on-night);font:500 .95rem/1.2 Mukta,"Mukta Stand-in",sans-serif;cursor:pointer}
+.days b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:500 1.35rem/1 Laila,"Laila Stand-in",serif;padding-top:3px;color:#fff;transition:background .2s,color .2s}
 .days button:hover b{background:var(--night-2)}
 .days [aria-current] b,.days button[aria-current]:hover b{background:var(--gold);color:var(--night)}
 .days button:disabled{opacity:.45;cursor:default}.days button:disabled b{background:none}
@@ -175,12 +180,12 @@ details[open] summary{margin-bottom:8px}
 .plan-note{max-width:44em;margin-top:40px}
 .day{display:grid;grid-template-columns:minmax(190px,1fr) 3.4fr;gap:0 40px;padding-block:clamp(26px,3vw,44px);scroll-margin-top:178px}
 .day+.day{border-top:1px solid var(--line)}
-.day h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2}.day h2 span{display:block;font:400 1.05rem/1.5 Mukta,sans-serif;letter-spacing:0;color:var(--mid)}
+.day h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2}.day h2 span{display:block;font:400 1.05rem/1.5 Mukta,"Mukta Stand-in",sans-serif;letter-spacing:0;color:var(--mid)}
 .slots{list-style:none;margin:0;padding:0}
 .slot{display:grid;grid-template-columns:128px 1fr auto;gap:4px 24px;align-items:center;padding:20px 0}
 .slot+.slot{border-top:1px solid var(--line)}
 .slots>.slot:first-child{padding-top:4px}
-.slot time{font:500 1.3rem/1.2 Laila,serif}.slot time small{display:block;white-space:pre-line;font:400 .97rem/1.4 Mukta,sans-serif;color:var(--mid)}
+.slot time{font:500 1.3rem/1.2 Laila,"Laila Stand-in",serif}.slot time small{display:block;white-space:pre-line;font:400 .97rem/1.4 Mukta,"Mukta Stand-in",sans-serif;color:var(--mid)}
 .slot h3{font-size:1.3rem}
 .who{display:flex;align-items:center;gap:9px;margin:5px 0 0;color:var(--mid);line-height:1.35}
 .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none}
@@ -225,17 +230,17 @@ dialog.lb{border:0;padding:0;background:none;max-width:none;max-height:none;widt
 dialog.lb[open]{display:grid}
 dialog.lb::backdrop{background:rgba(30,8,34,.94)}
 .lb img{max-width:94vw;max-height:86dvh;border-radius:4px}
-.lb button{position:absolute;min-width:52px;min-height:52px;border-radius:50%;border:0;background:#fff;color:var(--night);font:700 1.3rem Mukta,sans-serif;cursor:pointer}
+.lb button{position:absolute;min-width:52px;min-height:52px;border-radius:50%;border:0;background:#fff;color:var(--night);font:700 1.3rem Mukta,"Mukta Stand-in",sans-serif;cursor:pointer}
 .lb .x{top:16px;right:16px}.lb .p{left:16px;bottom:16px}.lb .nx{right:16px;bottom:16px}
 /* footer: the logo's sun rays, very faint, rise from the bottom corner */
 footer{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:var(--on-night)}
 footer:before{content:"";position:absolute;z-index:-1;right:-22vw;bottom:-46vw;width:92vw;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from -.6deg,transparent 0 1.2deg,#3f1c45 1.2deg 12deg);-webkit-mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.15) 100%);mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.15) 100%)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,2.3fr) 1fr 1fr auto;gap:40px clamp(28px,4.5vw,76px);padding-block:clamp(52px,6vw,84px) clamp(44px,5vw,68px)}
 .foot-lead img{width:236px}
-footer .big{font:500 clamp(1.7rem,2.6vw,2.4rem)/1.2 Laila,serif;color:#fff;margin:26px 0 24px;max-width:11.5em}
+footer .big{font:500 clamp(1.7rem,2.6vw,2.4rem)/1.2 Laila,"Laila Stand-in",serif;color:#fff;margin:26px 0 24px;max-width:11.5em}
 footer h2{font-size:1.2rem;letter-spacing:0;color:var(--gold);margin:4px 0 10px}
 footer a:not(.btn){color:var(--on-night);text-decoration:none}footer a:not(.btn):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--gold)}
-footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:6px 0;line-height:1.45}
+footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:9px 0;line-height:1.45}
 .fine{border-top:1px solid #553459;padding:18px 0;font-size:.95rem}
 .fine .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:0}.fine .by{margin-left:auto}
 @media(max-width:960px){footer .wrap{grid-template-columns:1fr 1fr 1fr}.foot-lead{grid-column:1/-1}}
@@ -245,5 +250,5 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:6
  .foot-visit br{display:none}.fine .by{margin-left:0}
 }
 .bar{display:none}
-@media(max-width:760px){.bar{display:grid;grid-template-columns:1fr 2fr;gap:10px;position:fixed;inset:auto 0 0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}.bar .btn{min-height:50px}.bar .ghost{color:var(--magenta)}}
+@media(max-width:760px){.bar{display:grid;grid-template-columns:1fr 2fr;gap:10px;position:fixed;inset:auto 0 0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom))}.bar{transition:transform .25s,visibility .25s}.bar.away,.top:has(.nav.open)~.bar{transform:translateY(100%);visibility:hidden}.bar .btn{min-height:50px}.bar .ghost{color:var(--magenta)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
