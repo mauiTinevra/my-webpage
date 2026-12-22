@@ -4,9 +4,14 @@
     { "source": "/concepts/surya-yoga/index", "destination": "/concepts/surya-yoga/", "permanent": false },
     { "source": "/concepts/surya-yoga/index.html", "destination": "/concepts/surya-yoga/", "permanent": false },
     { "source": "/concepts/surya-yoga/:page([a-z-]+).html", "destination": "/concepts/surya-yoga/:page", "permanent": false },
-    { "source": "/concepts/surya-yoga/:page([a-z-]+)/", "destination": "/concepts/surya-yoga/:page", "permanent": false }
+    { "source": "/concepts/surya-yoga/:page([a-z-]+)/", "destination": "/concepts/surya-yoga/:page", "permanent": false },
+    { "source": "/concepts/surya-retreats/index", "destination": "/concepts/surya-retreats/", "permanent": false },
+    { "source": "/concepts/surya-retreats/index.html", "destination": "/concepts/surya-retreats/", "permanent": false },
+    { "source": "/concepts/surya-retreats/:page([a-z-]+).html", "destination": "/concepts/surya-retreats/:page", "permanent": false },
+    { "source": "/concepts/surya-retreats/:page([a-z-]+)/", "destination": "/concepts/surya-retreats/:page", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/concepts/surya-yoga/:page([a-z-]+)", "destination": "/concepts/surya-yoga/:page.html" }
+    { "source": "/concepts/surya-yoga/:page([a-z-]+)", "destination": "/concepts/surya-yoga/:page.html" },
+    { "source": "/concepts/surya-retreats/:page([a-z-]+)", "destination": "/concepts/surya-retreats/:page.html" }
   ]
 }
