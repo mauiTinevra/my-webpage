@@ -31,7 +31,7 @@ function slot(c,withDay){
     if(!full&&c.spots!=null&&c.spots<=5)end.append(el('span',{className:'few',textContent:c.spots===1?'1 spot left':c.spots+' spots left'}));
   }else end.append(el('span',{className:'state',textContent:c.spots===0?'Full':'Call to book'}));
   li.append(time,el('div',{},el('h3',{textContent:c.name}),c.teacher?who:null),end);
-  if(c.about&&!c.cancelled){
+  if(c.about&&!c.cancelled&&!('brief' in box.dataset)){
     // the studio's own description. A line such as "Level 2: Level 2 classes assume…" keeps its label once, in bold
     // classes on the Classes page use the same text here, followed by the level notes from the schedule
     const lines=c.about.split('\n').filter(Boolean),text=INFO[c.name]?[INFO[c.name],...lines.filter(t=>/^(All )?Levels?( [\d/]+)?: /.test(t))]:lines;
@@ -123,7 +123,9 @@ async function load(){
     if(!data.complete&&all.length)through=all.at(-1).day;
   }catch(err){console.error(err);fail();return}
   if(box.dataset.next){
-    const soon=all.filter(c=>!c.cancelled).slice(0,+box.dataset.next);
+    const soon=all.filter(c=>!c.cancelled).slice(0,+box.dataset.next),now=document.querySelector('.now a');
+    // home page: the very next class, said at the top of the page
+    if(now&&soon.length){const c=soon[0],d=new Date(c.start);now.textContent=`Next class: ${c.day===today?'today':c.day===plus(today,1)?'tomorrow':dayName.format(d)} at ${clock.format(d)}, ${c.name}`}
     soon.length?box.replaceChildren(el('ul',{className:'slots'},...soon.map(c=>slot(c,true)))):fail();
     return;
   }
