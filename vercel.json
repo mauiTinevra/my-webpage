@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/concepts/surya-yoga/index", "destination": "/concepts/surya-yoga/", "permanent": false },
+    { "source": "/concepts/surya-yoga/index.html", "destination": "/concepts/surya-yoga/", "permanent": false },
+    { "source": "/concepts/surya-yoga/:page([a-z-]+).html", "destination": "/concepts/surya-yoga/:page", "permanent": false },
+    { "source": "/concepts/surya-yoga/:page([a-z-]+)/", "destination": "/concepts/surya-yoga/:page", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/concepts/surya-yoga/:page([a-z-]+)", "destination": "/concepts/surya-yoga/:page.html" }
+  ]
+}

@@ -1,4 +1,4 @@
-// Live class times for the Surya Yoga concept page (/concepts/surya-yoga/schedule.html).
+// Live class times for the Surya Yoga concept page (/concepts/surya-yoga/schedule).
 //
 // Reads the same public schedule that the studio's Mindbody widget shows and returns
 // a small JSON list. It uses no account and no key, and it returns no client data.
