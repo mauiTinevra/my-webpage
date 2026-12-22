@@ -7,43 +7,39 @@
 /* stand-ins sized like Mukta and Laila, so text doesn't reflow when the real fonts arrive */
 @font-face{font-family:"Mukta Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:94%;ascent-override:120%;descent-override:56%;line-gap-override:0%}
 @font-face{font-family:"Laila Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:107%;ascent-override:102.6%;descent-override:42.3%;line-gap-override:0%}
-:root{--night:#2a0f2f;--night-2:#3c1a42;--magenta:#a8126f;--magenta-d:#850c57;--gold:#f8ab22;--haze:#f7f0f7;--line:#e6d8e6;--ink:#2b1a2d;--mid:#67556a;--paper:#fff;--on-night:#eadbea;--gut:clamp(20px,5vw,72px);--sec:clamp(64px,9vw,128px)}
+/* the whole site is purple. Plain sections, .night and .haze are three close shades, so neighbours stay apart; .top is the darkest */
+:root{color-scheme:dark;--deep:#210a26;--night:#2a0f2f;--paper:#351539;--haze:#401c47;--night-2:#4a2352;--card:rgba(255,255,255,.065);--gold:#f8ab22;--line:#5d3a63;--mid:#d3bdd6;--on-night:#eadbea;--ink:var(--on-night);--gut:clamp(20px,5vw,72px);--sec:clamp(64px,9vw,128px)}
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 /* keeps focused links clear of the phone booking bar */
 @media(max-width:760px){html{scroll-padding-bottom:84px}}
 body{margin:0;font:400 1.09rem/1.65 Mukta,"Mukta Stand-in",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 img{max-width:100%;height:auto;display:block}
-h1,h2,h3{font-family:Laila,"Laila Stand-in",Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Laila,"Laila Stand-in",Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance;color:#fff}
 h1{font-size:min(13vw,clamp(2.6rem,6.2vw,5.4rem));letter-spacing:-.02em}
 h2{font-size:clamp(2rem,3.9vw,3.4rem);letter-spacing:-.012em}
 h3{font-size:1.4rem;line-height:1.25}
 p{margin:0 0 1em;text-wrap:pretty}
 p:last-child{margin-bottom:0}
-a{color:var(--magenta);text-underline-offset:.18em}
-/* focus outline: magenta on light sections, gold on dark ones */
-:root{--focus:var(--magenta)}.night,.hero,.phead,.concept,footer,.lb{--focus:var(--gold)}
-a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:99;background:#fff;padding:8px 14px}
+a{color:var(--gold);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:99;background:var(--night);padding:8px 14px}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
 .sec{padding-block:var(--sec)}
 .haze{background:var(--haze)}
 .night{background:var(--night);color:var(--on-night)}
-.night h2,.night h3,.night h1{color:#fff}
-.night a:not(.btn){color:var(--gold)}
 .lead{font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.6;max-width:36em}
 .mid{color:var(--mid)}
 .small{font-size:.97rem}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--magenta);color:#fff;border:0;font-family:inherit;font-size:1.05rem;line-height:1.2;cursor:pointer;transition:background .2s}
-.btn:hover{background:var(--magenta-d)}
-.btn.sun{background:var(--gold);color:var(--night)}.btn.sun:hover{background:#ffc457}
-.btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit}
-.btn.ghost:hover{background:rgba(168,18,111,.09)}.night .btn.ghost:hover,.hero .btn.ghost:hover{background:rgba(255,255,255,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:99px;font-weight:700;text-decoration:none;background:var(--gold);color:var(--night);border:0;font-family:inherit;font-size:1.05rem;line-height:1.2;cursor:pointer;transition:background .2s}
+.btn:hover{background:#ffc457}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.14)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.concept{background:var(--night);color:var(--on-night);font-size:.85rem;line-height:1.4;text-align:center;padding:7px 16px}.concept a{color:#fff}
+.concept{background:var(--deep);color:var(--on-night);font-size:.85rem;line-height:1.4;text-align:center;padding:7px 16px}.concept a{color:#fff}
 @media(max-width:480px){.concept{min-height:52px}}
 /* header */
-.top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;background:var(--deep);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
 .logo{flex:none;margin-right:auto}.logo img{width:168px}
 .nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px)}
@@ -54,12 +50,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 /* in em, so large text gets the menu button before the links run out of room */
 @media(max-width:78.75em){
  .burger{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px;background:none;border:0;font:700 1.05rem Mukta,"Mukta Stand-in",sans-serif;color:var(--ink);cursor:pointer}
- .burger i{width:24px;height:12px;border-block:2.5px solid var(--magenta);transition:height .2s}
+ .burger i{width:24px;height:12px;border-block:2.5px solid var(--gold);transition:height .2s}
  .burger[aria-expanded=true] i{height:2.5px;border-bottom:0}
- .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 24px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(42,15,47,.35);max-height:calc(100vh - 76px);overflow:auto}
+ .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--deep);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 24px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(0,0,0,.6);max-height:calc(100vh - 76px);overflow:auto}
  .nav.open{display:flex}
  .nav a:not(.btn){font:500 1.35rem Laila,"Laila Stand-in",serif;padding:13px 0;border-bottom:1px solid var(--line)}
- .nav a[aria-current]:not(.btn){color:var(--magenta)}
+ .nav a[aria-current]:not(.btn){color:var(--gold)}
  .nav .btn{margin-top:20px;min-height:52px}
 }
 /* hero: the whole pose stays clear of text. Each photo is always as wide as the page, so only sky and ground are cropped, and the card overlaps the ground. 32.5vw is the height the tallest pose needs */
@@ -113,7 +109,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .teach .head{display:block;margin-bottom:clamp(22px,2.6vw,36px)}.teach .head p{margin:.5em 0 0;max-width:none}
 .paths{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(16px,1.8vw,24px)}
 .paths>.ph{width:100%;height:100%;min-height:0;object-fit:cover;object-position:47% 50%;contain:size}
-.path{background:#fff;border-radius:6px;padding:clamp(22px,2.3vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+.path{background:var(--card);border-radius:6px;padding:clamp(22px,2.3vw,34px);display:flex;flex-direction:column;align-items:flex-start}
 .path .badge{width:76px;height:76px}
 .path h3{font-size:clamp(1.5rem,2vw,1.85rem);margin:18px 0 .45em}
 .path p{margin:0 0 18px}
@@ -146,18 +142,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .start{padding-block:clamp(52px,6vw,88px)}
 .start .head{display:block;margin-bottom:clamp(22px,2.6vw,36px)}.start .head p{margin:.5em 0 0;max-width:none}
 .offers{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(16px,1.8vw,24px)}
-.offer{position:relative;overflow:hidden;background:var(--haze);border-radius:6px;padding:clamp(24px,2.3vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+.offer{position:relative;overflow:hidden;background:var(--card);border-radius:6px;padding:clamp(24px,2.3vw,34px);display:flex;flex-direction:column;align-items:flex-start}
 .offer h3{margin-bottom:.7em}
 .offer p{margin:0 0 24px;max-width:22em}
 .offer .btn{margin-top:auto}
-.offer.first{background:var(--night)}.offer.first>*{position:relative}.offer.first .price{color:var(--gold)}
+.offer.first{background:#55215f}.offer.first>*{position:relative}
 .offer.first:before{content:"";position:absolute;right:-90px;top:-90px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,#ffd76a 0,#f8ab22 22%,#e0662f 41%,rgba(248,171,34,.2) 41.5% 55%,rgba(248,171,34,.1) 55.5% 70%,transparent 70.5%)}
-.price{font:500 clamp(2.8rem,5vw,4.4rem)/1 Laila,"Laila Stand-in",serif;color:var(--magenta);display:block;margin-bottom:16px}
+.price{font:500 clamp(2.8rem,5vw,4.4rem)/1 Laila,"Laila Stand-in",serif;color:var(--gold);display:block;margin-bottom:16px}
 .start .note{margin:24px 0 0;max-width:none;color:var(--mid)}
 @media(max-width:1000px){.offers{grid-template-columns:1fr 1fr}.offer.first{grid-column:1/-1}}
 @media(max-width:640px){.offers{grid-template-columns:1fr}.offer p{margin-bottom:18px}.offer h3{margin-bottom:.45em}.offer.first:before{width:220px;height:220px;right:-70px;top:auto;bottom:-105px}}
 /* strip */
-.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--gut) 14px;scrollbar-color:var(--magenta) var(--line);scrollbar-width:thin}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--gut) 14px;scrollbar-color:var(--gold) var(--line);scrollbar-width:thin}
 .strip img{height:clamp(260px,34vw,460px);width:auto;max-width:none;scroll-snap-align:center;border-radius:6px}
 /* teachers */
 .team{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,4vw,64px)}
@@ -165,25 +161,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .team a,.bio-top{display:flex;align-items:center;gap:18px}
 .bio-top{align-self:start}
 .team a{height:100%;padding:18px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
-.team b,.team small{display:block}.team b{font-size:1.2rem}.team small{color:var(--magenta);font-size:1rem}
+.team b,.team small{display:block}.team b{font-size:1.2rem}.team small{color:var(--gold);font-size:1rem}
 .team a:hover .face{box-shadow:0 0 0 3px var(--gold)}
 .team a:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.team{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.team{grid-template-columns:1fr}.team a{padding:14px 0}}
 .bio{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:clamp(24px,5vw,72px);padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line);scroll-margin-top:80px}
 .bio h2{font-size:clamp(1.7rem,2.4vw,2.1rem)}
-.bio .cred{color:var(--magenta);font-weight:500;margin:.3em 0 0}
+.bio .cred{color:var(--gold);font-weight:500;margin:.3em 0 0}
 .bio .txt{max-width:44em}
 @media(max-width:700px){.bio{grid-template-columns:1fr;gap:12px}}
-details summary{cursor:pointer;font-weight:700;color:var(--magenta);padding:8px 0;min-height:44px}
+details summary{cursor:pointer;font-weight:700;color:var(--gold);padding:8px 0;min-height:44px}
 details[open] summary{margin-bottom:8px}
 /* lists/tables */
 .rows{list-style:none;margin:0;padding:0}
 .rows li{display:grid;grid-template-columns:1fr auto;gap:4px 24px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
-.night .rows li{border-color:var(--night-2)}
-.rows li:last-child{border-bottom:1px solid var(--line)}.night .rows li:last-child{border-color:var(--night-2)}
+.rows li:last-child{border-bottom:1px solid var(--line)}
 .rows b{font:500 1.3rem/1.3 Laila,"Laila Stand-in",serif}
-.rows span.n{font:500 1.5rem/1.2 Laila,"Laila Stand-in",serif;color:var(--magenta);white-space:nowrap}
+.rows span.n{font:500 1.5rem/1.2 Laila,"Laila Stand-in",serif;color:var(--gold);white-space:nowrap}
 .rows small{grid-column:1/-1;font-size:.97rem;color:var(--mid)}
 /* only when text is enlarged on a phone: prices go under their names */
 @media(max-width:18em){.rows li{grid-template-columns:minmax(0,1fr)}.rows span.n{white-space:normal}.rows a{overflow-wrap:anywhere}.levels,.cls{overflow-wrap:anywhere}}
@@ -198,7 +193,9 @@ details[open] summary{margin-bottom:8px}
 .cls{display:grid;grid-template-columns:minmax(180px,1fr) 2.4fr;gap:8px 56px;padding:28px 0;border-top:1px solid var(--line)}
 .cls p{max-width:46em}
 @media(max-width:700px){.cls{grid-template-columns:1fr}}
-.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,24px)}
+.levels>div{background:var(--card);border-radius:6px;padding:clamp(22px,2vw,30px)}
+.levels svg{display:block;width:100%;max-width:240px;margin-bottom:18px;overflow:visible}
 .levels h3{margin-bottom:.4em}
 @media(max-width:1000px){.levels{grid-template-columns:1fr 1fr}}@media(max-width:560px){.levels{grid-template-columns:1fr}}
 .dates{columns:3;gap:32px;list-style:none;padding:0;margin:0}.dates li{padding:7px 0;break-inside:avoid;border-bottom:1px solid var(--line)}
@@ -232,34 +229,33 @@ details[open] summary{margin-bottom:8px}
 .day+.day{border-top:1px solid var(--line)}
 .day h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2}.day h2 span{display:block;font:400 1.05rem/1.5 Mukta,"Mukta Stand-in",sans-serif;letter-spacing:0;color:var(--mid)}
 .slots{list-style:none;margin:0;padding:0}
-.slot{display:grid;grid-template-columns:128px 1fr auto;gap:4px 24px;align-items:center;padding:20px 0}
+.slot{display:grid;grid-template-columns:128px 1fr auto auto;gap:4px 24px;align-items:center;padding:20px 0}
 .slot+.slot{border-top:1px solid var(--line)}
 .slots>.slot:first-child{padding-top:4px}
 .slot time{font:500 1.3rem/1.2 Laila,"Laila Stand-in",serif}.slot time small{display:block;white-space:pre-line;font:400 .97rem/1.4 Mukta,"Mukta Stand-in",sans-serif;color:var(--mid)}
 .slot h3{font-size:1.3rem}
 .who{display:flex;align-items:center;gap:9px;margin:5px 0 0;color:var(--mid);line-height:1.35}
 .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none}
-.slot .few{display:block;text-align:center;font-size:.95rem;font-weight:500;color:var(--magenta);margin-top:4px}
+.slot .few{display:block;text-align:center;font-size:.95rem;font-weight:500;color:var(--gold);margin-top:4px}
 .slot .btn{min-height:46px;padding:8px 26px;min-width:104px}
-.slot details{grid-column:2/-1}
-.slot summary{display:inline-block;cursor:pointer;color:var(--magenta);font-weight:500;padding:4px 0;text-decoration:underline;text-underline-offset:.18em;list-style:none}.slot summary::-webkit-details-marker{display:none}
-.slot details p{max-width:40em;white-space:pre-line;margin:6px 0 4px}
+.slot .end{grid-column:4}
+.more{grid-column:3;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 20px;border:1.5px solid var(--line);border-radius:99px;background:none;color:#fff;font:500 1rem/1.2 Mukta,"Mukta Stand-in",sans-serif;cursor:pointer;transition:border-color .2s}
+.more:hover,.more[aria-expanded=true]{border-color:var(--gold)}
+.more svg{width:12px;fill:none;stroke:var(--gold);stroke-width:2;transition:transform .2s}.more[aria-expanded=true] svg{transform:rotate(180deg)}
+.info{grid-column:2/-1;background:var(--card);border-radius:6px;padding:18px 22px;margin-top:10px}.info[hidden]{display:none}
+.info p{max-width:46em;margin:0 0 .7em}.info p:last-child{margin:0}
 .slot.off h3,.slot.off time b{font-weight:500;text-decoration:line-through;color:var(--mid)}
 .slot time b{font-weight:500}
 .off .state{font-weight:700;color:var(--mid)}
 .none{padding:48px 0}.none .btn{margin-top:18px}
-.wait i{display:block;height:74px;margin-block:14px;border-radius:12px;background:var(--haze);animation:wait 1.4s ease-in-out infinite alternate}
-.night .wait i{background:var(--night-2)}
+.wait i{display:block;height:74px;margin-block:14px;border-radius:12px;background:var(--night-2);animation:wait 1.4s ease-in-out infinite alternate}
 @keyframes wait{to{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.wait i{animation:none}}
-.night .slot+.slot{border-color:#553459}
-.night :is(.who,.slot time small,.off .state){color:var(--on-night)}.night .slot.off h3,.night .slot.off time b{color:#b79dba}
-.night .slot summary,.night .few{color:var(--gold)}
-.night .slot .btn{background:var(--gold);color:var(--night)}.night .slot .btn:hover{background:#ffc457}
 @media(max-width:800px){
  .plan-top .wrap{display:block}.picks{display:grid;grid-template-columns:1fr 1fr;margin-top:24px}.picks[hidden]{display:none}.picks select{min-width:0;width:100%}
  .week .wrap{padding-inline:8px;gap:0}.step{width:36px}.days b{width:42px;height:42px}
  .day{grid-template-columns:1fr;gap:16px}.day h2 span{display:inline;margin-left:.5em}
+ .more{grid-area:2/2/3/-1;justify-self:start;min-height:44px;padding:4px 0;border:0;color:var(--gold)}.slot .end{grid-column:3}.info{grid-column:1/-1;margin-top:4px;padding:16px 18px}
  .slot{grid-template-columns:86px 1fr auto;gap:4px 12px;padding:16px 0}.slot time{font-size:1.12rem}.slot h3{font-size:1.18rem}
  .slot .btn{padding:8px 18px;min-width:78px}.slot .few{font-size:.88rem}
 }
@@ -291,7 +287,7 @@ footer .big{font:500 clamp(1.7rem,2.6vw,2.4rem)/1.2 Laila,"Laila Stand-in",serif
 footer h2{font-size:1.2rem;letter-spacing:0;color:var(--gold);margin:4px 0 10px}
 footer a:not(.btn){color:var(--on-night);text-decoration:none}footer a:not(.btn):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--gold)}
 footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:9px 0;line-height:1.45}
-.fine{border-top:1px solid #553459;padding:18px 0;font-size:.95rem}
+.fine{border-top:1px solid var(--line);padding:18px 0;font-size:.95rem}
 .fine .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:0}.fine .by{margin-left:auto}
 @media(max-width:960px){footer .wrap{grid-template-columns:1fr 1fr 1fr}.foot-lead{grid-column:1/-1}}
 @media(max-width:760px){
@@ -300,5 +296,5 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:9
  .foot-visit br{display:none}.fine .by{margin-left:0}
 }
 .bar{display:none}
-@media(max-width:760px){/* a quiet link and one small button, lined up with the page edges. The space below keeps them clear of the iPhone home bar */.bar{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:auto 0 0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:10px var(--gut) max(16px,env(safe-area-inset-bottom))}.bar{transition:transform .25s,visibility .25s}.bar.away,.top:has(.nav.open)~.bar{transform:translateY(100%);visibility:hidden}.bar .btn{min-height:44px;padding:8px 24px;font-size:1rem}.call{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-right:20px;color:var(--ink);font-weight:500;text-decoration:none}.call svg{width:20px;fill:none;stroke:var(--magenta);stroke-width:1.8;stroke-linejoin:round}}
+@media(max-width:760px){/* a quiet link and one small button, lined up with the page edges. The space below keeps them clear of the iPhone home bar */.bar{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:auto 0 0;z-index:25;background:var(--deep);border-top:1px solid var(--line);padding:10px var(--gut) max(16px,env(safe-area-inset-bottom))}.bar{transition:transform .25s,visibility .25s}.bar.away,.top:has(.nav.open)~.bar{transform:translateY(100%);visibility:hidden}.bar .btn{min-height:44px;padding:8px 24px;font-size:1rem}.call{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-right:20px;color:var(--ink);font-weight:500;text-decoration:none}.call svg{width:20px;fill:none;stroke:var(--gold);stroke-width:1.8;stroke-linejoin:round}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

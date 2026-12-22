@@ -5,7 +5,7 @@ const menu=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.addEventListener('click',()=>menu(!n.classList.contains('open')));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){menu(false);b.focus()}});
 // phone booking bar: out of the way while the menu, or the page's own Book button, is on screen
-const bar=$('.bar'),own=$('.hero .btn.sun,.phead .btn.sun[href="schedule"]');
+const bar=$('.bar'),own=$('.hero .btn:not(.ghost),.phead .btn:not(.ghost)[href="schedule"]');
 if(bar&&own)new IntersectionObserver(([x])=>bar.classList.toggle('away',x.isIntersecting)).observe(own);
 // home page photos take turns. The next one loads only when it is about to be needed; still until asked for people who prefer less motion
 const shots=$$('.shots img'),hold=$('.hold');

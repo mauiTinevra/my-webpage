@@ -20,7 +20,7 @@ function slot(c,withDay){
     if(PHOTOS.includes(first))who.append(el('img',{src:`assets/img/teacher-${first}.webp`,alt:'',width:34,height:34,loading:'lazy'}));
     who.append(el('span',{textContent:c.teacher+(c.substitute?', substituting':'')}));
   }
-  const end=el('div');
+  const end=el('div',{className:'end'});
   if(c.cancelled)end.append(el('span',{className:'state',textContent:'Cancelled'}));
   else if(c.book){
     const full=c.spots===0;
@@ -30,7 +30,19 @@ function slot(c,withDay){
     if(!full&&c.spots!=null&&c.spots<=5)end.append(el('span',{className:'few',textContent:c.spots===1?'1 spot left':c.spots+' spots left'}));
   }else end.append(el('span',{className:'state',textContent:c.spots===0?'Full':'Call to book'}));
   li.append(time,el('div',{},el('h3',{textContent:c.name}),c.teacher?who:null),end);
-  if(c.about&&!c.cancelled&&!withDay)li.append(el('details',{},el('summary',{textContent:'About this class'}),el('p',{textContent:c.about})));
+  if(c.about&&!c.cancelled){
+    // the studio's own description. A line such as "Level 2: Level 2 classes assume…" keeps its label once, in bold
+    const info=el('div',{className:'info',id:'about-'+c.id,hidden:true},...c.about.split('\n').filter(Boolean).map(t=>{
+      const m=t.match(/^((?:All )?Levels?(?: [\d/]+)?): *(.+)$/);
+      return m?el('p',{},el('strong',{textContent:m[1]}),m[2].startsWith(m[1])?m[2].slice(m[1].length):': '+m[2]):el('p',{textContent:t});
+    }));
+    const more=el('button',{className:'more',type:'button'},'About this class');
+    more.insertAdjacentHTML('beforeend','<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>');
+    more.setAttribute('aria-expanded',false);more.setAttribute('aria-controls',info.id);
+    more.setAttribute('aria-label',`About this class: ${c.name}, ${dayName.format(when)} at ${clock.format(when)}`);
+    more.addEventListener('click',()=>{info.hidden=!info.hidden;more.setAttribute('aria-expanded',!info.hidden)});
+    end.before(more);li.append(info);
+  }
   return li;
 }
 
