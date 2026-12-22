@@ -49,6 +49,20 @@ function slot(c,withDay){
   return li;
 }
 
+// home page: the next time of each class on the intensity cards. Without a schedule the cards simply have no time
+function soonest(ok,complete){
+  document.querySelectorAll('.soon').forEach(row=>{
+    const c=ok&&all.find(c=>c.name===row.dataset.class&&!c.cancelled);
+    if(!c){if(ok&&complete)row.replaceChildren(el('p',{className:'none-soon',textContent:'Not on the schedule in the next four weeks.'}));else row.remove();return}
+    const d=new Date(c.start),first=c.teacher.split(' ')[0],day=c.day===today?'Today':c.day===plus(today,1)?'Tomorrow':fmt({weekday:'short',month:'short',day:'numeric'}).format(d);
+    const kids=[el('p',{},el('b',{textContent:`${day}, ${clock.format(d)}`}),el('small',{textContent:c.minutes+' min'+(first?' with '+first:'')}))];
+    if(PHOTOS.includes(first.toLowerCase()))kids.unshift(el('img',{src:`assets/img/teacher-${first.toLowerCase()}.webp`,alt:'',width:44,height:44,loading:'lazy'}));
+    const full=c.spots===0,a=c.book?el('a',{className:'btn',href:c.book,target:'_blank',rel:'noopener',textContent:full?'Waitlist':'Book'}):el('a',{className:'btn',href:'tel:+19156005965',textContent:'Call to book'});
+    a.setAttribute('aria-label',`${c.book?(full?'Join the waitlist for':'Book'):'Call to book'} ${c.name}, ${dayName.format(d)} ${date.format(d)} at ${clock.format(d)}${c.book?' (opens in a new tab)':''}`);
+    row.replaceChildren(...kids,a);
+  });
+}
+
 let today=keyOf(new Date()),all=[],through=today,start=today;
 const fail=()=>{
   say('The class times could not be loaded.');
@@ -113,15 +127,17 @@ if(wk){
 }
 
 async function load(){
+  let complete;
   try{
     const r=await fetch('/api/surya-schedule',{signal:AbortSignal.timeout(20000)});
     if(!r.ok)throw Error(r.status);
-    const data=await r.json();
+    const data=await r.json();complete=data.complete;
     today=start=keyOf(new Date());through=data.through;
     all=data.classes.filter(c=>new Date(c.start)>Date.now()).map(c=>({...c,day:keyOf(new Date(c.start))}));
     // If only the first days could be read, don't offer weeks that would look empty.
     if(!data.complete&&all.length)through=all.at(-1).day;
-  }catch(err){console.error(err);fail();return}
+  }catch(err){console.error(err);soonest(false);fail();return}
+  soonest(true,complete);
   if(box.dataset.next){
     const soon=all.filter(c=>!c.cancelled).slice(0,+box.dataset.next),now=document.querySelector('.now a');
     // home page: the very next class, said at the top of the page

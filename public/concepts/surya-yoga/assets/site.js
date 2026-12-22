@@ -31,7 +31,18 @@ if(shots.length>1){
 // intensity picker: one level's classes at a time. The bars fill up in the stylesheet
 const tabs=$$('.stops button');
 if(tabs.length){
-  const pick=i=>tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!==i});
+  const rows=tabs.map(t=>$('.picks-row',$('#'+t.getAttribute('aria-controls'))));
+  const pick=i=>{tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!==i});rows[i].scrollLeft=0};
+  // phones: swipe the cards, or use the arrows
+  rows.forEach(row=>{
+    const cards=[...row.children],turn=row.nextElementSibling,count=$('span',turn),[back,on]=$$('button',turn),step=()=>cards[1].offsetLeft-cards[0].offsetLeft;let at=0;
+    const see=()=>{
+      const end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4&&row.scrollLeft>4,now=end?cards.length-1:Math.round(row.scrollLeft/step());
+      back.disabled=now===0;on.disabled=now===cards.length-1;if(now!==at){at=now;count.textContent=`${at+1} of ${cards.length}`}
+    };
+    const go=d=>row.scrollTo({left:(at+d)*step(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    row.addEventListener('scroll',see,{passive:true});back.addEventListener('click',()=>go(-1));on.addEventListener('click',()=>go(1));back.disabled=true;
+  });
   tabs.forEach((t,i)=>{
     t.addEventListener('click',()=>pick(i));
     t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(i+d+tabs.length)%tabs.length;pick(k);tabs[k].focus()}});
