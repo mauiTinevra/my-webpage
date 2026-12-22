@@ -40,9 +40,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px)}
 .nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;padding:8px 0;white-space:nowrap;border-bottom:2px solid transparent}
 .nav a:not(.btn):hover,.nav a[aria-current]{border-color:var(--gold)}
-.nav .btn{min-height:44px;padding:8px 22px}
+.nav .btn{white-space:nowrap;min-height:44px;padding:8px 22px}
 .burger{display:none}
-@media(max-width:1060px){
+@media(max-width:1260px){
  .burger{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px;background:none;border:0;font:700 1.05rem Mukta,sans-serif;color:var(--ink);cursor:pointer}
  .burger i{width:24px;height:12px;border-block:2.5px solid var(--magenta);transition:height .2s}
  .burger[aria-expanded=true] i{height:2.5px;border-bottom:0}
@@ -151,17 +151,62 @@ details[open] summary{margin-bottom:8px}
 @media(max-width:700px){.dates{columns:2}}@media(max-width:400px){.dates{columns:1}}
 .tick{columns:2;gap:48px;padding-left:1.1em;margin:0}.tick li{break-inside:avoid;padding:4px 0}.tick li::marker{color:var(--gold)}
 @media(max-width:600px){.tick{columns:1}}
-/* schedule: a sun rising behind the Mindbody widget. The widget lives on Mindbody's site, so its gray
-   can't be restyled directly; the filter lifts that gray to white and swings its orange toward our magenta. */
-.sched{overflow:hidden}
-.sched .head{margin-bottom:clamp(90px,11vw,150px)}
-.frame{position:relative}
-.frame:before{content:"";position:absolute;left:50%;top:0;width:clamp(200px,26vw,340px);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-34%);background:radial-gradient(circle,#ffd76a,#f8ab22 55%,#e0662f);box-shadow:0 0 0 clamp(18px,2.6vw,36px) rgba(248,171,34,.16),0 0 0 clamp(40px,5.6vw,80px) rgba(248,171,34,.08)}
-.card{position:relative;background:#fff;border-radius:20px;padding:clamp(6px,1.4vw,20px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-/* the frame is 56px taller than its window, which leaves the widget's own footer out of view */
-.crop{overflow:hidden;height:780px;border-radius:12px}
-.widget{display:block;width:100%;height:836px;border:0;background:#fff;filter:brightness(1.15) contrast(1.58) saturate(.86) hue-rotate(-28deg)}
-.under{text-align:right;margin-top:20px}
+/* live schedule */
+.plan-top{padding-block:clamp(40px,5.5vw,80px) clamp(24px,3vw,40px)}
+.plan-top .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
+.plan-top h1{font-size:clamp(2.5rem,5vw,4.5rem);margin-bottom:.25em}
+.picks{display:flex;flex-wrap:wrap;gap:12px}.picks[hidden]{display:none}
+.picks label{display:grid;gap:4px;font-size:.95rem}
+.picks select{appearance:none;font:500 1.05rem Mukta,sans-serif;color:#fff;min-height:48px;min-width:200px;padding:8px 42px 8px 16px;border:1.5px solid #8b6a90;border-radius:10px;cursor:pointer;background:var(--night-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f8ab22' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center/12px}
+.picks select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.week{position:sticky;top:77px;z-index:20;padding-block:10px 14px}.week[hidden]{display:none}
+.week .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(4px,1.5vw,20px)}
+.days{display:grid;grid-template-columns:repeat(7,1fr)}
+.days button{display:grid;justify-items:center;gap:3px;padding:4px 0;background:none;border:0;color:var(--on-night);font:500 .95rem/1.2 Mukta,sans-serif;cursor:pointer}
+.days b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:500 1.35rem/1 Laila,serif;padding-top:3px;color:#fff;transition:background .2s,color .2s}
+.days button:hover b{background:var(--night-2)}
+.days [aria-current] b{background:var(--gold);color:var(--night)}
+.days button:disabled{opacity:.45;cursor:default}.days button:disabled b{background:none}
+.step{display:grid;place-items:center;width:46px;height:46px;padding:0;background:none;border:0;border-radius:50%;color:var(--gold);cursor:pointer}
+.step:hover{background:var(--night-2)}.step:disabled{opacity:.3;cursor:default;background:none}
+.step svg{width:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plan{padding-block:clamp(20px,3vw,40px) var(--sec);min-height:70vh}
+.plan-note{max-width:44em;margin-top:40px}
+.day{display:grid;grid-template-columns:minmax(190px,1fr) 3.4fr;gap:0 40px;padding-block:clamp(26px,3vw,44px);scroll-margin-top:178px}
+.day+.day{border-top:1px solid var(--line)}
+.day h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2}.day h2 span{display:block;font:400 1.05rem/1.5 Mukta,sans-serif;letter-spacing:0;color:var(--mid)}
+.slots{list-style:none;margin:0;padding:0}
+.slot{display:grid;grid-template-columns:128px 1fr auto;gap:4px 24px;align-items:center;padding:20px 0}
+.slot+.slot{border-top:1px solid var(--line)}
+.slots>.slot:first-child{padding-top:4px}
+.slot time{font:500 1.3rem/1.2 Laila,serif}.slot time small{display:block;white-space:pre-line;font:400 .97rem/1.4 Mukta,sans-serif;color:var(--mid)}
+.slot h3{font-size:1.3rem}
+.who{display:flex;align-items:center;gap:9px;margin:5px 0 0;color:var(--mid);line-height:1.35}
+.who img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none}
+.slot .few{display:block;text-align:center;font-size:.95rem;font-weight:500;color:var(--magenta);margin-top:4px}
+.slot .btn{min-height:46px;padding:8px 26px;min-width:104px}
+.slot details{grid-column:2/-1}
+.slot summary{display:inline-block;cursor:pointer;color:var(--magenta);font-weight:500;padding:4px 0;text-decoration:underline;text-underline-offset:.18em;list-style:none}.slot summary::-webkit-details-marker{display:none}
+.slot details p{max-width:40em;white-space:pre-line;margin:6px 0 4px}
+.slot.off h3,.slot.off time b{font-weight:500;text-decoration:line-through;color:var(--mid)}
+.slot time b{font-weight:500}
+.off .state{font-weight:700;color:var(--mid)}
+.none{padding:48px 0}.none .btn{margin-top:18px}
+.wait i{display:block;height:74px;margin-block:14px;border-radius:12px;background:var(--haze);animation:wait 1.4s ease-in-out infinite alternate}
+.night .wait i{background:var(--night-2)}
+@keyframes wait{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.wait i{animation:none}}
+.night .slot+.slot{border-color:#553459}
+.night :is(.who,.slot time small,.off .state){color:var(--on-night)}.night .slot.off h3,.night .slot.off time b{color:#b79dba}
+.night .slot summary,.night .few{color:var(--gold)}
+.night .slot .btn{background:var(--gold);color:var(--night)}.night .slot .btn:hover{background:#ffc457}
+@media(max-width:800px){
+ .plan-top .wrap{display:block}.picks{display:grid;grid-template-columns:1fr 1fr;margin-top:24px}.picks[hidden]{display:none}.picks select{min-width:0;width:100%}
+ .week .wrap{padding-inline:8px;gap:0}.step{width:36px}.days b{width:42px;height:42px}
+ .day{grid-template-columns:1fr;gap:16px}.day h2 span{display:inline;margin-left:.5em}
+ .slot{grid-template-columns:86px 1fr auto;gap:4px 12px;padding:16px 0}.slot time{font-size:1.12rem}.slot h3{font-size:1.18rem}
+ .slot .btn{padding:8px 18px;min-width:78px}.slot .few{font-size:.88rem}
+}
 .prose{max-width:46em}.prose h2{font-size:1.5rem;margin:1.8em 0 .5em}
 .badge{width:92px;height:92px;border-radius:50%;background:#fff}
 /* gallery */
