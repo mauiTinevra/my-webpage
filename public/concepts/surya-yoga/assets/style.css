@@ -142,13 +142,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .panel h3{margin-bottom:.35em}
 .panel .lv{color:var(--gold);font-weight:500;margin:0 0 .4em}
 @media(max-width:800px){.stops{grid-template-columns:repeat(6,1fr);gap:4px 8px}.stops button{grid-column:span 2;padding:12px 2px;min-height:50px;line-height:1.25}.stops button:nth-child(n+4){grid-column:span 3}.panel{grid-template-columns:1fr;padding-top:28px}.panel[hidden]{display:none}.sky{margin-top:16px}.sky .disc circle{transform:scale(1.8)}#arc{stroke-width:5;stroke-dasharray:5 22}}
-/* offers */
-.offers{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
-.offers>div{padding:32px 32px 32px 0}
-.offers>div+div{border-left:1px solid var(--line);padding-left:32px}
-.price{font:500 clamp(2.8rem,5vw,4.4rem)/1 Laila,"Laila Stand-in",serif;color:var(--magenta);display:block;margin-bottom:12px}
-@media(max-width:700px){.offers{grid-template-columns:1fr}.offers>div,.offers>div+div{display:flex;align-items:center;gap:20px;padding:18px 0;border-left:0}.offers>div+div{border-top:1px solid var(--line)}.price{margin:0;min-width:3em;font-size:2.6rem}}
-@media(max-width:18em){.offers>div,.offers>div+div{flex-wrap:wrap}.price{min-width:0}}
+/* new student offers: the first one is the easiest way in, so it gets the sun */
+.start{padding-block:clamp(52px,6vw,88px)}
+.start .head{display:block;margin-bottom:clamp(22px,2.6vw,36px)}.start .head p{margin:.5em 0 0;max-width:none}
+.offers{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:clamp(16px,1.8vw,24px)}
+.offer{position:relative;overflow:hidden;background:var(--haze);border-radius:6px;padding:clamp(24px,2.3vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+.offer h3{margin-bottom:.7em}
+.offer p{margin:0 0 24px;max-width:22em}
+.offer .btn{margin-top:auto}
+.offer.first{background:var(--night)}.offer.first>*{position:relative}.offer.first .price{color:var(--gold)}
+.offer.first:before{content:"";position:absolute;right:-90px;top:-90px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,#ffd76a 0,#f8ab22 22%,#e0662f 41%,rgba(248,171,34,.2) 41.5% 55%,rgba(248,171,34,.1) 55.5% 70%,transparent 70.5%)}
+.price{font:500 clamp(2.8rem,5vw,4.4rem)/1 Laila,"Laila Stand-in",serif;color:var(--magenta);display:block;margin-bottom:16px}
+.start .note{margin:24px 0 0;max-width:none;color:var(--mid)}
+@media(max-width:1000px){.offers{grid-template-columns:1fr 1fr}.offer.first{grid-column:1/-1}}
+@media(max-width:640px){.offers{grid-template-columns:1fr}.offer p{margin-bottom:18px}.offer h3{margin-bottom:.45em}.offer.first:before{width:220px;height:220px;right:-70px;top:auto;bottom:-105px}}
 /* strip */
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--gut) 14px;scrollbar-color:var(--magenta) var(--line);scrollbar-width:thin}
 .strip img{height:clamp(260px,34vw,460px);width:auto;max-width:none;scroll-snap-align:center;border-radius:6px}
