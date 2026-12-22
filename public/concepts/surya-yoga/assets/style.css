@@ -74,6 +74,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .hold:hover{background:var(--night)}
 .hold svg{display:block;width:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .hold .go,.hold.off .ii{display:none}.hold.off .go{display:block;fill:currentColor}
+/* white behind the card, so it reads as a card */
+.hero{background:var(--white)}
 .hero .wrap{position:relative;z-index:3;margin-top:-64px}
 .hero .card{background:var(--night);color:#fff;border-radius:6px;padding:clamp(28px,3.2vw,48px) clamp(24px,4vw,60px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
 .hero h1{font-size:min(11vw,clamp(2.2rem,3.7vw,3.5rem))}
@@ -88,7 +90,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 /* the next classes, where the studio is, and what to know before coming */
 .today{padding-block:clamp(48px,5.5vw,84px)}
 .today h2,.visit h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
-.today .slot{padding:16px 0}.today .live+.acts{margin:24px 0 0}
+.today h2{margin-bottom:.55em}.today .slot{padding:16px 0}.today .live+.acts{margin:24px 0 0}
 @media(min-width:1001px){.today .slots{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,96px)}.today .slots>.slot:nth-child(-n+2){border:0;padding-top:12px}}
 .visit{padding-block:clamp(48px,5.5vw,84px)}
 .visit address{font-style:normal;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.5}
