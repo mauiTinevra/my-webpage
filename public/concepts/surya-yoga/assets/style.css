@@ -62,15 +62,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
  .nav a[aria-current]:not(.btn){color:var(--magenta)}
  .nav .btn{margin-top:20px;min-height:52px}
 }
-/* hero: the whole pose stays clear of text. The photo is always as wide as the page, so only sky and rock are cropped, and the card overlaps the rock */
-.hero img{width:100%;height:clamp(calc(31vw + 70px),calc(100svh - 330px),62vw);object-fit:cover;object-position:50% 43%}
-.hero .wrap{position:relative;margin-top:-64px}
+/* hero: the whole pose stays clear of text. Each photo is always as wide as the page, so only sky and ground are cropped, and the card overlaps the ground. 32.5vw is the height the tallest pose needs */
+.shots{position:relative;height:clamp(calc(32.5vw + 64px),calc(100svh - 330px),62vw);background:var(--night);overflow:hidden}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 43%;opacity:0}
+.shots .was{opacity:1}
+.shots .on{opacity:1;z-index:1;transition:opacity 1.8s ease}
+.shots .hero-warriors{object-position:50% 50%}
+.shots .hero-headstands{object-position:50% 83%}
+.shots .hero-shala{object-position:50% 72%}
+.hold{position:absolute;z-index:2;right:16px;bottom:80px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(42,15,47,.72);color:#fff;cursor:pointer}
+.hold:hover{background:var(--night)}
+.hold svg{display:block;width:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hold .go,.hold.off .ii{display:none}.hold.off .go{display:block;fill:currentColor}
+.hero .wrap{position:relative;z-index:3;margin-top:-64px}
 .hero .card{background:var(--night);color:#fff;border-radius:6px;padding:clamp(28px,3.2vw,48px) clamp(24px,4vw,60px);display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
 .hero h1{font-size:min(11vw,clamp(2.2rem,3.7vw,3.5rem))}
 .hero .side p{font-size:1.18rem;line-height:1.55}
 .hero .acts{margin-top:22px}
+/* laptop windows are wide and short: a lower card, with the buttons beside the headline */
+@media(min-width:901px) and (min-aspect-ratio:8/5){.shots{height:clamp(calc(32.5vw + 64px),calc(100svh - 300px),62vw)}.hero .card{grid-template-columns:1fr auto;gap:12px clamp(28px,4vw,64px);padding-block:clamp(20px,2vw,34px)}.hero .side{display:contents}.hero h1{font-size:clamp(2rem,2.7vw,3rem);max-width:17em}.hero .side p{grid-area:2/1/3/3;max-width:none;margin:0}.hero .side .acts{grid-area:1/2;margin:0}}
 @media(max-width:900px){.hero .card{grid-template-columns:1fr;gap:14px}.hero .side p{max-width:30em}}
-@media(max-width:600px){.hero img{height:88vw;object-position:50% 26%}.hero .wrap{margin-top:-28px;padding-inline:14px}.hero .card{padding:26px 22px 28px}.hero .acts .btn{padding-inline:20px}}
+@media(max-width:600px){.shots{height:calc(66vw + 28px)}.shots .hero-sunset{object-position:62% 43%}.hold{right:14px;bottom:38px}.hero .wrap{margin-top:-28px;padding-inline:14px}.hero .card{padding:26px 22px 28px}.hero .acts .btn{padding-inline:20px}}
 /* welcome, philosophy, studio */
 .about{padding-top:clamp(56px,7vw,104px)}
 .welcome{display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
@@ -97,20 +109,25 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,56px)}
 .head p{max-width:34em}
 /* sun finder */
-.finder{overflow:hidden}
-.finder .head{margin-bottom:0}
-.sky{position:relative;max-width:1080px;margin:0 auto}
+.finder{overflow:hidden;padding-block:clamp(36px,5.5svh,88px)}
+.finder .head{display:block;margin-bottom:0}
+.finder h2{font-size:clamp(2rem,3.2vw,3rem);margin-bottom:.25em}
+.finder .head p{margin:0;max-width:none}
+.sky{position:relative;max-width:1240px;margin:0 auto}
 .sky svg{display:block;width:100%;overflow:visible}
 .sky .disc{transition:transform .8s cubic-bezier(.3,.8,.3,1)}
 .stops{display:grid;grid-template-columns:repeat(5,1fr);max-width:1240px;margin:0 auto;gap:8px}
-.stops button{background:none;border:0;border-top:2px solid var(--night-2);color:var(--on-night);font:500 1.1rem/1.3 Mukta,"Mukta Stand-in",sans-serif;padding:16px 6px;cursor:pointer;transition:color .2s,border-color .2s}
+.stops button{background:none;border:0;border-top:2px solid var(--night-2);color:var(--on-night);font:500 1.1rem/1.3 Mukta,"Mukta Stand-in",sans-serif;padding:12px 6px;cursor:pointer;transition:color .2s,border-color .2s}
 .stops button:hover{color:#fff}
 .stops button[aria-selected=true]{color:var(--gold);border-color:var(--gold)}
-.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;padding-top:40px;min-height:250px;align-content:start}
-.panel[hidden]{display:none}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;padding-top:clamp(16px,3svh,36px);align-content:start}
+.panels{display:grid}.panel{grid-area:1/1}
+.panel p{line-height:1.5;margin-bottom:0}
+.finder .acts{margin-top:clamp(16px,3svh,36px)}
+.panel[hidden]{visibility:hidden}
 .panel h3{margin-bottom:.35em}
 .panel .lv{color:var(--gold);font-weight:500;margin:0 0 .4em}
-@media(max-width:800px){.stops{grid-template-columns:repeat(6,1fr);gap:4px 8px}.stops button{grid-column:span 2;padding:12px 2px;min-height:50px;line-height:1.25}.stops button:nth-child(n+4){grid-column:span 3}.panel{grid-template-columns:1fr;padding-top:28px;min-height:0}.sky{margin-top:16px}}
+@media(max-width:800px){.stops{grid-template-columns:repeat(6,1fr);gap:4px 8px}.stops button{grid-column:span 2;padding:12px 2px;min-height:50px;line-height:1.25}.stops button:nth-child(n+4){grid-column:span 3}.panel{grid-template-columns:1fr;padding-top:28px}.panel[hidden]{display:none}.sky{margin-top:16px}.sky .disc circle{transform:scale(1.8)}#arc{stroke-width:5;stroke-dasharray:5 22}}
 /* offers */
 .offers{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
 .offers>div{padding:32px 32px 32px 0}
