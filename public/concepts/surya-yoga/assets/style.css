@@ -40,6 +40,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .concept{background:var(--deep);color:var(--ink);font-size:.85rem;line-height:1.4;text-align:center;padding:7px 16px}.concept a{color:#fff}
 @media(max-width:480px){.concept{min-height:52px}}
+@media(max-width:600px){:root{--sec:48px}.about{padding-top:44px!important}.start,.teach{padding-block:44px!important}.pair{row-gap:36px!important}}
 /* header */
 .top{position:sticky;top:0;z-index:30;background:var(--bar);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
@@ -180,7 +181,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .team a:hover .face{box-shadow:0 0 0 3px var(--gold)}
 .team a:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.team{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.team{grid-template-columns:1fr}.team a{padding:14px 0}}
+@media(max-width:560px){.team{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px}.team a{flex-direction:column;gap:8px;padding:0;border:0;text-align:center}.team b{font-size:1rem;line-height:1.3}.team small{display:none}.team .face{width:80px;height:80px}.team .nb{white-space:nowrap}}
+@media(max-width:360px){.team{column-gap:4px}.team b{font-size:.94rem;letter-spacing:-.01em}}
+@media(max-width:18em){.team{grid-template-columns:minmax(0,1fr)}}
 /* every teacher fits in one overview, so no list of names is needed above it */
 .bios{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,24px)}
 .bio{background:var(--card);border-radius:6px;padding:clamp(22px,2vw,30px);scroll-margin-top:100px}.bio:target{box-shadow:0 0 0 2px var(--gold)}
@@ -204,9 +207,11 @@ details[open] summary{margin-bottom:8px}
 .trips .flag{width:40px;height:30px;border-radius:4px;align-self:start;margin-top:.45em}
 .trips b{font-size:clamp(1.4rem,2.3vw,2rem);color:var(--head)}
 .trips .go{color:var(--accent);font-weight:700}
-.trips .when{color:var(--ink)}
+.trips .when{color:var(--ink)}.trips .theme{display:block}
 .trips li:hover b{color:var(--accent)}
 @media(max-width:700px){.trips li{grid-template-columns:auto 1fr auto}.trips .flag{margin-top:.15em}.trips .when{grid-column:2/-1;grid-row:2}}
+/* phones: the home page lists stay short. The full details are on the Retreats and Instructors pages */
+@media(max-width:560px){.split .trips li{padding:11px 0;column-gap:14px;row-gap:0}.split .trips b{font-size:1.25rem}.split .trips .when{line-height:1.4}.split .trips .theme{display:none}.split .trips .flag{grid-row:1/3;margin-top:.4em}}
 .vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .filter{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.filter[hidden]{display:none}
 .filter button{min-height:44px;padding:8px 20px;border:1.5px solid #8b6a90;border-radius:99px;background:none;color:var(--head);font:500 1rem/1.2 Mukta,"Mukta Stand-in",sans-serif;cursor:pointer}
