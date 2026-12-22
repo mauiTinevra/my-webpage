@@ -7,16 +7,15 @@
 /* stand-ins sized like Mukta and Laila, so text doesn't reflow when the real fonts arrive */
 @font-face{font-family:"Mukta Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:94%;ascent-override:120%;descent-override:56%;line-gap-override:0%}
 @font-face{font-family:"Laila Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:107%;ascent-override:102.6%;descent-override:42.3%;line-gap-override:0%}
-/* two families of sections take turns: purple (.night, .haze and anything plain) and warm (.sand, .sand.gold). Everything inside takes its colours from the section it is in, so never more than two purple sections in a row, and warm ones hold cards or pictures */
-:root{--deep:#210a26;--night:#2a0f2f;--paper:#351539;--haze:#401c47;--night-2:#4a2352;--gold:#f8ab22;--on-night:#eadbea;--gut:clamp(20px,5vw,72px);--sec:clamp(64px,9vw,128px)}
-:root,.night,.haze{color-scheme:dark;--ink:var(--on-night);--head:#fff;--mid:#d3bdd6;--line:#5d3a63;--card:rgba(255,255,255,.065);--chip:rgba(255,255,255,.09);--accent:var(--gold);--btn:var(--gold);--btn-h:#ffc457;--btn-ink:var(--night)}
-.sand{color-scheme:light;--ink:#33202f;--head:#2a0f2f;--mid:#66505f;--line:#e5d3b6;--card:#fff;--chip:#f8ead0;--accent:#a8126f;--btn:#a8126f;--btn-h:#850c57;--btn-ink:#fff;background:#fcf4e6;color:var(--ink)}
-.sand.gold{--line:#dfc48d;--chip:#fbf0d8;background:#f8e3b6}
+/* every colour on the site is set here. There are two section backgrounds, one purple (.night) and one cream (.sand), and everything inside a section takes its colours from it. Never more than two purple sections in a row. Gold and magenta are accents, never section backgrounds */
+:root{--night:#2a0f2f;--cream:#fcf4e6;--gold:#f8ab22;--magenta:#a8126f;--bar:#fffdf9;--deep:#210a26;--night-2:#4a2352;--feature:#481a52;--gut:clamp(20px,5vw,72px);--sec:clamp(64px,9vw,128px)}
+:root,.night{color-scheme:dark;--ink:#eadbea;--head:#fff;--mid:#d3bdd6;--line:#5d3a63;--card:rgba(255,255,255,.065);--chip:rgba(255,255,255,.09);--accent:var(--gold);--btn:var(--gold);--btn-h:#ffc457;--btn-ink:var(--night)}
+.sand{color-scheme:light;--ink:#33202f;--head:var(--night);--mid:#66505f;--line:#e5d3b6;--card:#fff;--chip:#f8ead0;--accent:var(--magenta);--btn:var(--magenta);--btn-h:#850c57;--btn-ink:#fff;background:var(--cream);color:var(--ink)}
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 /* keeps focused links clear of the phone booking bar */
 @media(max-width:760px){html{scroll-padding-bottom:84px}}
-body{margin:0;font:400 1.09rem/1.65 Mukta,"Mukta Stand-in",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+body{margin:0;font:400 1.09rem/1.65 Mukta,"Mukta Stand-in",system-ui,sans-serif;color:var(--ink);background:var(--night)}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:Laila,"Laila Stand-in",Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance;color:var(--head)}
 h1{font-size:min(13vw,clamp(2.6rem,6.2vw,5.4rem));letter-spacing:-.02em}
@@ -29,8 +28,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:99;background:var(--night);padding:8px 14px}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
 .sec{padding-block:var(--sec)}
-.haze{background:var(--haze);color:var(--ink)}
 .night{background:var(--night);color:var(--ink)}
+.night+.night,.phead+.night,.night+footer{border-top:1px solid var(--line)}
 .lead{font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.6;max-width:36em}
 .mid{color:var(--mid)}
 .small{font-size:.97rem}
@@ -39,10 +38,10 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:var(--head)}
 .btn.ghost:hover{background:var(--chip)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.concept{background:var(--deep);color:var(--on-night);font-size:.85rem;line-height:1.4;text-align:center;padding:7px 16px}.concept a{color:#fff}
+.concept{background:var(--deep);color:var(--ink);font-size:.85rem;line-height:1.4;text-align:center;padding:7px 16px}.concept a{color:#fff}
 @media(max-width:480px){.concept{min-height:52px}}
 /* header */
-.top{position:sticky;top:0;z-index:30;background:#fffdf9;border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:30;background:var(--bar);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;min-height:76px}
 .logo{flex:none;margin-right:auto}.logo img{width:168px}
 .nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,30px)}
@@ -55,7 +54,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
  .burger{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px;background:none;border:0;font:700 1.05rem Mukta,"Mukta Stand-in",sans-serif;color:var(--ink);cursor:pointer}
  .burger i{width:24px;height:12px;border-block:2.5px solid var(--accent);transition:height .2s}
  .burger[aria-expanded=true] i{height:2.5px;border-bottom:0}
- .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fffdf9;flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 24px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(42,15,47,.4);max-height:calc(100vh - 76px);overflow:auto}
+ .nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bar);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 24px;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -20px rgba(42,15,47,.4);max-height:calc(100vh - 76px);overflow:auto}
  .nav.open{display:flex}
  .nav a:not(.btn){font:500 1.35rem Laila,"Laila Stand-in",serif;padding:13px 0;border-bottom:1px solid var(--line)}
  .nav a[aria-current]:not(.btn){color:var(--accent)}
@@ -91,7 +90,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .pair .ph{object-position:50% 38%}
 @media(max-width:800px){.welcome,.pair{grid-template-columns:1fr}.pair h2{margin-top:22px}}
 /* page head */
-.phead{display:grid;grid-template-columns:1.05fr 1fr;min-height:clamp(380px,56svh,520px);background:var(--night);color:var(--on-night)}
+.phead{display:grid;grid-template-columns:1.05fr 1fr;min-height:clamp(380px,56svh,520px);background:var(--night);color:var(--ink)}
 .phead>div{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(36px,4.5vw,64px) clamp(28px,4vw,72px) clamp(36px,4.5vw,64px) max(var(--gut),calc((100vw - 1360px)/2 + var(--gut)))}
 .phead>div:before{content:"";position:absolute;z-index:-1;right:-17vw;bottom:-30vw;width:60vw;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from -.6deg,transparent 0 1.2deg,#3f1c45 1.2deg 12deg);-webkit-mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.1) 100%);mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.1) 100%)}
 .phead h1{color:#fff;font-size:min(13vw,clamp(2.5rem,5vw,4.5rem));margin-bottom:.35em}
@@ -131,7 +130,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .sky svg{display:block;width:100%;overflow:visible}
 .sky .disc{transition:transform .8s cubic-bezier(.3,.8,.3,1)}
 .stops{display:grid;grid-template-columns:repeat(5,1fr);max-width:1240px;margin:0 auto;gap:8px}
-.stops button{background:none;border:0;border-top:2px solid var(--night-2);color:var(--on-night);font:500 1.1rem/1.3 Mukta,"Mukta Stand-in",sans-serif;padding:12px 6px;cursor:pointer;transition:color .2s,border-color .2s}
+.stops button{background:none;border:0;border-top:2px solid var(--night-2);color:var(--ink);font:500 1.1rem/1.3 Mukta,"Mukta Stand-in",sans-serif;padding:12px 6px;cursor:pointer;transition:color .2s,border-color .2s}
 .stops button:hover{color:#fff}
 .stops button[aria-selected=true]{color:var(--accent);border-color:var(--gold)}
 .panel{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;padding-top:clamp(16px,3svh,36px);align-content:start}
@@ -150,7 +149,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .offer h3{margin-bottom:.7em}
 .offer p{margin:0 0 24px;max-width:22em}
 .offer .btn{margin-top:auto}
-.offer.first{background:#481a52}.haze .offer.first{background:#5f2869}.offer.first>*{position:relative}
+.offer.first{background:var(--feature)}.offer.first>*{position:relative}
 .offer.first:before{content:"";position:absolute;right:-90px;top:-90px;width:270px;height:270px;border-radius:50%;background:radial-gradient(circle,#ffd76a 0,#f8ab22 22%,#e0662f 41%,rgba(248,171,34,.2) 41.5% 55%,rgba(248,171,34,.1) 55.5% 70%,transparent 70.5%)}
 .price{font:500 clamp(2.8rem,5vw,4.4rem)/1 Laila,"Laila Stand-in",serif;color:var(--accent);display:block;margin-bottom:16px}
 .start .note{margin:24px 0 0;max-width:none;color:var(--mid)}
@@ -166,7 +165,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 @media(max-width:1000px){.packs{grid-template-columns:1fr 1fr}}@media(max-width:640px){.packs{grid-template-columns:1fr}.packs .first{order:-1}}
 /* prices at a glance */
 .glance{list-style:none;margin:24px 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:34em}
-.glance a{display:block;height:100%;padding:13px 18px 14px;border-radius:6px;background:rgba(74,35,82,.82);color:var(--on-night);text-decoration:none;border:1.5px solid transparent;transition:border-color .2s}.glance a:hover{border-color:var(--gold)}
+.glance a{display:block;height:100%;padding:13px 18px 14px;border-radius:6px;background:rgba(74,35,82,.82);color:var(--ink);text-decoration:none;border:1.5px solid transparent;transition:border-color .2s}.glance a:hover{border-color:var(--gold)}
 .glance b,.glance span,.glance small{display:block}.glance b{font-weight:500;color:#fff}.glance span{font:500 2rem/1.25 Laila,"Laila Stand-in",serif;color:var(--accent)}.glance small{font-size:.95rem;line-height:1.35}
 /* strip */
 .strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 var(--gut) 14px;scrollbar-color:var(--gold) var(--line);scrollbar-width:thin}
@@ -246,7 +245,7 @@ details[open] summary{margin-bottom:8px}
 .week{position:sticky;top:76px;margin-top:-1px;z-index:20;padding-block:10px 14px}.week[hidden]{display:none}
 .week .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(4px,1.5vw,20px)}
 .days{display:grid;grid-template-columns:repeat(7,1fr)}
-.days button{display:grid;justify-items:center;gap:3px;padding:4px 0;background:none;border:0;color:var(--on-night);font:500 .95rem/1.2 Mukta,"Mukta Stand-in",sans-serif;cursor:pointer}
+.days button{display:grid;justify-items:center;gap:3px;padding:4px 0;background:none;border:0;color:var(--ink);font:500 .95rem/1.2 Mukta,"Mukta Stand-in",sans-serif;cursor:pointer}
 .days b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font:500 1.35rem/1 Laila,"Laila Stand-in",serif;padding-top:3px;color:#fff;transition:background .2s,color .2s}
 .days button:hover b{background:var(--night-2)}
 .days [aria-current] b,.days button[aria-current]:hover b{background:var(--gold);color:var(--night)}
@@ -299,7 +298,7 @@ details[open] summary{margin-bottom:8px}
 .badge{width:92px;height:92px;border-radius:50%;background:#fff}
 /* gallery */
 .masonry{columns:4;gap:12px}
-.masonry button{display:block;width:100%;padding:0;margin:0 0 12px;border:0;background:var(--haze);cursor:zoom-in;break-inside:avoid;border-radius:6px;overflow:hidden}
+.masonry button{display:block;width:100%;padding:0;margin:0 0 12px;border:0;background:var(--chip);cursor:zoom-in;break-inside:avoid;border-radius:6px;overflow:hidden}
 .masonry img{width:100%}
 @media(max-width:1000px){.masonry{columns:3}}@media(max-width:640px){.masonry{columns:2;gap:8px}.masonry button{margin-bottom:8px}}
 .jump{display:flex;flex-wrap:wrap;gap:10px 26px;padding-block:22px;font-weight:700}
@@ -310,13 +309,13 @@ dialog.lb::backdrop{background:rgba(30,8,34,.94)}
 .lb button{position:absolute;min-width:52px;min-height:52px;border-radius:50%;border:0;background:#fff;color:var(--night);font:700 1.3rem Mukta,"Mukta Stand-in",sans-serif;cursor:pointer}
 .lb .x{top:16px;right:16px}.lb .p{left:16px;bottom:16px}.lb .nx{right:16px;bottom:16px}
 /* footer: the logo's sun rays, very faint, rise from the bottom corner */
-footer{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:var(--on-night)}
+footer{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:var(--ink)}
 footer:before{content:"";position:absolute;z-index:-1;right:-22vw;bottom:-46vw;width:92vw;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from -.6deg,transparent 0 1.2deg,#3f1c45 1.2deg 12deg);-webkit-mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.15) 100%);mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.15) 100%)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,2.3fr) 1fr 1fr auto;gap:40px clamp(28px,4.5vw,76px);padding-block:clamp(52px,6vw,84px) clamp(44px,5vw,68px)}
 .foot-lead img{width:236px}
 footer .big{font:500 clamp(1.7rem,2.6vw,2.4rem)/1.2 Laila,"Laila Stand-in",serif;color:#fff;margin:26px 0 24px;max-width:11.5em}
 footer h2{font-size:1.2rem;letter-spacing:0;color:var(--accent);margin:4px 0 10px}
-footer a:not(.btn){color:var(--on-night);text-decoration:none}footer a:not(.btn):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--gold)}
+footer a:not(.btn){color:var(--ink);text-decoration:none}footer a:not(.btn):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--gold)}
 footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:9px 0;line-height:1.45}
 .fine{border-top:1px solid var(--line);padding:18px 0;font-size:.95rem}
 .fine .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:0}.fine .by{margin-left:auto}
@@ -327,5 +326,5 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:9
  .foot-visit br{display:none}.fine .by{margin-left:0}
 }
 .bar{display:none}
-@media(max-width:760px){/* a quiet link and one small button, lined up with the page edges. The space below keeps them clear of the iPhone home bar */.bar{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:auto 0 0;z-index:25;background:#fffdf9;border-top:1px solid var(--line);padding:10px var(--gut) max(16px,env(safe-area-inset-bottom))}.bar{transition:transform .25s,visibility .25s}.bar.away,.top:has(.nav.open)~.bar{transform:translateY(100%);visibility:hidden}.bar .btn{min-height:44px;padding:8px 24px;font-size:1rem}.call{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-right:20px;color:var(--ink);font-weight:500;text-decoration:none}.call svg{width:20px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}}
+@media(max-width:760px){/* a quiet link and one small button, lined up with the page edges. The space below keeps them clear of the iPhone home bar */.bar{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:auto 0 0;z-index:25;background:var(--bar);border-top:1px solid var(--line);padding:10px var(--gut) max(16px,env(safe-area-inset-bottom))}.bar{transition:transform .25s,visibility .25s}.bar.away,.top:has(.nav.open)~.bar{transform:translateY(100%);visibility:hidden}.bar .btn{min-height:44px;padding:8px 24px;font-size:1rem}.call{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-right:20px;color:var(--ink);font-weight:500;text-decoration:none}.call svg{width:20px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
