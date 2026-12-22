@@ -89,12 +89,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 @media(min-width:901px) and (min-aspect-ratio:8/5){.hero .side .now{grid-area:2/2;width:0;min-width:100%;margin:0;align-self:center}}
 /* the next classes, where the studio is, and what to know before coming */
 .today{padding-block:clamp(48px,5.5vw,84px)}
-.today h2,.visit h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
+.today h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
 .today h2{margin-bottom:.55em}.today .slot{padding:16px 0}.today .live+.acts{margin:24px 0 0}
 @media(min-width:1001px){.today .slots{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,96px)}.today .slots>.slot:nth-child(-n+2){border:0;padding-top:12px}}
-.visit{padding-block:clamp(48px,5.5vw,84px)}
-.visit address{font-style:normal;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.5}
-.visit .acts{margin-top:20px}.visit .rows li{padding:14px 0}
 /* welcome, philosophy, studio */
 .about{padding-top:clamp(56px,7vw,104px)}
 .welcome{display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
@@ -335,18 +332,18 @@ dialog.lb::backdrop{background:rgba(30,8,34,.94)}
 /* footer: the logo's sun rays, very faint, rise from the bottom corner */
 footer{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:var(--ink)}
 footer:before{content:"";position:absolute;z-index:-1;right:-22vw;bottom:-46vw;width:92vw;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(from -.6deg,transparent 0 1.2deg,#3f1c45 1.2deg 12deg);-webkit-mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.15) 100%);mask:radial-gradient(circle closest-side,transparent 26%,#000 27%,rgba(0,0,0,.15) 100%)}
-footer .wrap{display:grid;grid-template-columns:minmax(0,2.3fr) 1fr 1fr auto;gap:40px clamp(28px,4.5vw,76px);padding-block:clamp(52px,6vw,84px) clamp(44px,5vw,68px)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) auto auto auto minmax(0,1.15fr);gap:40px clamp(28px,3.6vw,64px);padding-block:clamp(52px,6vw,84px) clamp(44px,5vw,68px)}
 .foot-lead img{width:236px}
-footer .big{font:500 clamp(1.7rem,2.6vw,2.4rem)/1.2 Laila,"Laila Stand-in",serif;color:#fff;margin:26px 0 24px;max-width:11.5em}
+footer .big{font:500 clamp(1.7rem,2vw,2rem)/1.2 Laila,"Laila Stand-in",serif;color:#fff;margin:26px 0 24px;max-width:11.5em}
 footer h2{font-size:1.2rem;letter-spacing:0;color:var(--head);margin:4px 0 10px}
 footer a:not(.btn){color:var(--ink);text-decoration:none}footer a:not(.btn):hover{color:#fff;text-decoration:underline;text-decoration-color:var(--gold)}
-footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:9px 0;line-height:1.45}
+footer ul{list-style:none;margin:0;padding:0}footer address{font-style:normal;line-height:1.55;padding:9px 0}footer a.way{color:var(--accent);font-weight:700}.foot-tips li{padding:9px 0;line-height:1.45}footer li a{display:block;padding:9px 0;line-height:1.45}
 .fine{border-top:1px solid var(--line);padding:18px 0;font-size:.95rem}
 .fine .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:0}.fine .by{margin-left:auto}
-@media(max-width:960px){footer .wrap{grid-template-columns:1fr 1fr 1fr}.foot-lead{grid-column:1/-1}}
+@media(max-width:1180px){footer .wrap{grid-template-columns:1fr 1fr 1.4fr 1.4fr}.foot-lead{grid-column:1/-1}}
 @media(max-width:760px){
  footer:before{width:190vw;right:-90vw;bottom:-70vw}
- footer .wrap{grid-template-columns:1fr 1fr;gap:34px 20px}.foot-visit{grid-column:1/-1}.foot-lead img{width:200px}
- .foot-visit br{display:none}.fine .by{margin-left:0}
+ footer .wrap{grid-template-columns:1fr 1fr;gap:34px 20px}.foot-visit,.foot-tips{grid-column:1/-1}.foot-lead img{width:200px}
+ .fine .by{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
