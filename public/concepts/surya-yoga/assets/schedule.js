@@ -1,6 +1,7 @@
 // Live schedule. Class times come from /api/surya-schedule (see api/surya-schedule.js).
 (()=>{
 const box=document.querySelector('.live');if(!box)return;
+const INFO=JSON.parse(document.querySelector('#class-info')?.textContent||'{}');
 const TZ='America/Denver',PHOTOS=['adriana','alma','andrew','casandra','kandy','marisol','michelle','morgan','susan'];
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n};
 const fmt=o=>new Intl.DateTimeFormat('en-US',{timeZone:TZ,...o});
@@ -32,7 +33,9 @@ function slot(c,withDay){
   li.append(time,el('div',{},el('h3',{textContent:c.name}),c.teacher?who:null),end);
   if(c.about&&!c.cancelled){
     // the studio's own description. A line such as "Level 2: Level 2 classes assume…" keeps its label once, in bold
-    const info=el('div',{className:'info',id:'about-'+c.id,hidden:true},...c.about.split('\n').filter(Boolean).map(t=>{
+    // classes on the Classes page use the same text here, followed by the level notes from the schedule
+    const lines=c.about.split('\n').filter(Boolean),text=INFO[c.name]?[INFO[c.name],...lines.filter(t=>/^(All )?Levels?( [\d/]+)?: /.test(t))]:lines;
+    const info=el('div',{className:'info',id:'about-'+c.id,hidden:true},...text.map(t=>{
       const m=t.match(/^((?:All )?Levels?(?: [\d/]+)?): *(.+)$/);
       return m?el('p',{},el('strong',{textContent:m[1]}),m[2].startsWith(m[1])?m[2].slice(m[1].length):': '+m[2]):el('p',{textContent:t});
     }));

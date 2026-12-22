@@ -63,3 +63,12 @@ if(lb){
   lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
   lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
 }
+// class cards: show one pace at a time. A link to a class always shows its card
+const filter=$('.filter');
+if(filter){
+  const bs=$$('button',filter),cards=$$('.card-c');
+  const only=p=>{bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.pace===p));let n=0;cards.forEach(c=>{c.hidden=p!==''&&c.dataset.pace!==p;n+=!c.hidden});$('.private').hidden=p!=='';return n};
+  bs.forEach(b=>b.addEventListener('click',()=>{const n=only(b.dataset.pace);$('#filter-status').textContent=`${n} ${n===1?'class':'classes'} shown`}));
+  addEventListener('hashchange',()=>{const c=cards.find(c=>'#'+c.id===location.hash);if(c&&c.hidden){only('');c.scrollIntoView()}});
+  filter.hidden=false;
+}
