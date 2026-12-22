@@ -108,6 +108,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 @media(max-width:800px){.split,.split.wide-l,.split.wide-r{grid-template-columns:1fr}}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,56px)}
 .head p{max-width:34em}
+/* the two teacher trainings */
+.teach{padding-block:clamp(52px,6vw,88px)}
+.teach .head{display:block;margin-bottom:clamp(22px,2.6vw,36px)}.teach .head p{margin:.5em 0 0;max-width:none}
+.paths{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(16px,1.8vw,24px)}
+.paths>.ph{width:100%;height:100%;min-height:0;object-fit:cover;object-position:47% 50%;contain:size}
+.path{background:#fff;border-radius:6px;padding:clamp(22px,2.3vw,34px);display:flex;flex-direction:column;align-items:flex-start}
+.path .badge{width:76px;height:76px}
+.path h3{font-size:clamp(1.5rem,2vw,1.85rem);margin:18px 0 .45em}
+.path p{margin:0 0 18px}
+.path .btn{margin-top:auto}
+.path .when{padding-top:16px;border-top:1px solid var(--line);width:100%;line-height:1.5}
+@media(max-width:1000px){.paths{grid-template-columns:1fr 1fr}.paths>.ph{grid-column:1/-1;contain:none;height:auto;aspect-ratio:16/9;object-position:50% 25%}}
+@media(max-width:640px){.paths{grid-template-columns:1fr}.paths>.ph{aspect-ratio:4/3}}
+
 /* sun finder */
 .finder{overflow:hidden;padding-block:clamp(36px,5.5svh,88px)}
 .finder .head{display:block;margin-bottom:0}
