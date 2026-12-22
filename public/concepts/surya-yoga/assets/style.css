@@ -7,10 +7,10 @@
 /* stand-ins sized like Mukta and Laila, so text doesn't reflow when the real fonts arrive */
 @font-face{font-family:"Mukta Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:94%;ascent-override:120%;descent-override:56%;line-gap-override:0%}
 @font-face{font-family:"Laila Stand-in";src:local("Arial"),local("Roboto"),local("Liberation Sans");size-adjust:107%;ascent-override:102.6%;descent-override:42.3%;line-gap-override:0%}
-/* every colour on the site is set here. There are two section backgrounds, one purple (.night) and one white (.white), and everything inside a section takes its colours from it. White leads, about twice as much as purple. Never two purple sections in a row. Gold and magenta are only for things you can press or that tell you something: buttons, links, the chosen option, the best offer, spots left, the sun that shows the pace. Anything else stands out by size or weight. Cards on white have a thin outline (--edge) */
+/* every colour on the site is set here. There are two section backgrounds, one purple (.night) and one white (.white), and everything inside a section takes its colours from it. White leads, about twice as much as purple. Never two purple sections in a row. Gold and magenta are only for things you can press or that tell you something: buttons, links, the chosen option, the best offer, spots left, the bars that show the intensity. Anything else stands out by size or weight. Cards on white have a thin outline (--edge) */
 :root{--night:#2a0f2f;--white:#fff;--gold:#f8ab22;--magenta:#a8126f;--bar:#fff;--deep:#210a26;--night-2:#4a2352;--feature:#481a52;--gut:clamp(20px,5vw,72px);--sec:clamp(64px,9vw,128px)}
-:root,.night{color-scheme:dark;--ink:#eadbea;--head:#fff;--mid:#d3bdd6;--line:#5d3a63;--card:rgba(255,255,255,.065);--chip:rgba(255,255,255,.09);--edge:transparent;--accent:var(--gold);--btn:var(--gold);--btn-h:#ffc457;--btn-ink:var(--night)}
-.white{color-scheme:light;--ink:#33202f;--head:var(--night);--mid:#66505f;--line:#e4d9e6;--card:#fff;--chip:#f3ecf4;--edge:#cfbfd3;--accent:var(--magenta);--btn:var(--magenta);--btn-h:#850c57;--btn-ink:#fff;background:var(--white);color:var(--ink)}
+:root,.night{color-scheme:dark;--ink:#eadbea;--head:#fff;--mid:#d3bdd6;--line:#5d3a63;--card:rgba(255,255,255,.065);--chip:rgba(255,255,255,.09);--edge:transparent;--off:#6f4a76;--accent:var(--gold);--btn:var(--gold);--btn-h:#ffc457;--btn-ink:var(--night)}
+.white{color-scheme:light;--ink:#33202f;--head:var(--night);--mid:#66505f;--line:#e4d9e6;--card:#fff;--chip:#f3ecf4;--edge:#cfbfd3;--off:#d9cbdc;--accent:var(--magenta);--btn:var(--magenta);--btn-h:#850c57;--btn-ink:#fff;background:var(--white);color:var(--ink)}
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 /* keeps focused links clear of the phone booking bar */
@@ -39,6 +39,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .btn.ghost{background:none;box-shadow:inset 0 0 0 2px currentColor;color:var(--head)}
 .btn.ghost:hover{background:var(--chip)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* phones: buttons in a pair always line up. They share a row edge to edge when both fit, and are both full width when they don't */
+@media(max-width:600px){.acts:has(.btn+.btn){gap:10px}.acts .btn:not(:only-child){flex:1 1 auto;padding-inline:14px}.hero .acts .btn{flex:1 1 0;white-space:nowrap;padding-inline:8px;font-size:min(1.05rem,4.3vw)}.hero .wide{display:none}}
 .concept{background:var(--deep);color:var(--ink);font-size:.85rem;line-height:1.4;text-align:center;padding:7px 16px}.concept a{color:#fff}
 @media(max-width:480px){.concept{min-height:52px}}
 @media(max-width:600px){:root{--sec:48px}.about{padding-top:44px!important}.start,.teach{padding-block:44px!important}.pair{row-gap:36px!important}}
@@ -82,17 +84,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 /* laptop windows are wide and short: a lower card, with the buttons beside the headline */
 @media(min-width:901px) and (min-aspect-ratio:8/5){.shots{height:clamp(calc(32.5vw + 64px),calc(100svh - 300px),62vw)}.hero .card{grid-template-columns:1fr auto;gap:12px clamp(28px,4vw,64px);padding-block:clamp(20px,2vw,34px)}.hero .side{display:contents}.hero h1{font-size:clamp(2rem,2.7vw,3rem);max-width:17em}.hero .side p{grid-area:2/1;max-width:none;margin:0;font-size:1.12rem}.hero .side .acts{grid-area:1/2;margin:0}}
 @media(max-width:900px){.hero .card{grid-template-columns:1fr;gap:14px}.hero .side p{max-width:30em}}
-@media(max-width:600px){.shots{height:calc(66vw + 28px)}.shots .hero-sunset{object-position:62% 43%}.hold{right:14px;bottom:38px}.hero .wrap{margin-top:-28px;padding-inline:14px}.hero .card{padding:26px 22px 28px}.hero .acts .btn{padding-inline:20px}}
+@media(max-width:600px){.shots{height:calc(66vw + 28px)}.shots .hero-sunset{object-position:62% 43%}.hold{right:14px;bottom:38px}.hero .wrap{margin-top:-28px;padding-inline:14px}.hero .card{padding:26px 22px 28px}}
 .hero .side .now{margin:16px 0 0;font-size:1.05rem;line-height:1.4}.hero .now a{display:block;padding:4px 0}
 @media(min-width:901px) and (min-aspect-ratio:8/5){.hero .side .now{grid-area:2/2;width:0;min-width:100%;margin:0;align-self:center}}
 /* the next classes, where the studio is, and what to know before coming */
 .today{padding-block:clamp(48px,5.5vw,84px)}
-.today .split{gap:clamp(36px,5vw,80px)}
-.today h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
-.today .slot{padding:16px 0}
-.today address{font-style:normal;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.5}
-.today .acts{margin:18px 0 30px}.today .live+.acts{margin:24px 0 0}
-.today .rows li{padding:12px 0}.today .rows b{font-size:1.15rem}
+.today h2,.visit h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
+.today .slot{padding:16px 0}.today .live+.acts{margin:24px 0 0}
+@media(min-width:1001px){.today .slots{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,96px)}.today .slots>.slot:nth-child(-n+2){border:0;padding-top:12px}}
+.visit{padding-block:clamp(48px,5.5vw,84px)}
+.visit address{font-style:normal;font-size:clamp(1.15rem,1.5vw,1.35rem);line-height:1.5}
+.visit .acts{margin-top:20px}.visit .rows li{padding:14px 0}
 /* welcome, philosophy, studio */
 .about{padding-top:clamp(56px,7vw,104px)}
 .welcome{display:grid;grid-template-columns:1fr 1fr;gap:16px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4.5vw,64px)}
@@ -133,26 +135,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 @media(max-width:1000px){.paths{grid-template-columns:1fr 1fr}.paths>.ph{grid-column:1/-1;contain:none;height:auto;aspect-ratio:16/9;object-position:50% 25%}}
 @media(max-width:640px){.paths{grid-template-columns:1fr}.paths>.ph{aspect-ratio:4/3}}
 
-/* sun finder */
-.finder{overflow:hidden;padding-block:clamp(36px,5.5svh,88px)}
+/* intensity picker: five bars that grow from gentle to strong. Every bar up to the chosen one is filled */
+.finder{padding-block:clamp(44px,6.5svh,88px)}
 .finder .head{display:block;margin-bottom:0}
 .finder h2{font-size:clamp(2rem,3.2vw,3rem);margin-bottom:.25em}
 .finder .head p{margin:0;max-width:none}
-.sky{position:relative;max-width:1240px;margin:0 auto}
-.sky svg{display:block;width:100%;overflow:visible}
-.sky .disc{transition:transform .35s ease-out}
-.stops{display:grid;grid-template-columns:repeat(5,1fr);max-width:1240px;margin:0 auto;gap:8px}
-.stops button{background:none;border:0;border-top:2px solid var(--night-2);color:var(--ink);font:500 1.1rem/1.3 Mukta,"Mukta Stand-in",sans-serif;padding:12px 6px;cursor:pointer;transition:color .2s,border-color .2s}
-.stops button:hover{color:#fff}
-.stops button[aria-selected=true]{color:var(--accent);border-color:var(--gold)}
-.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;padding-top:clamp(16px,3svh,36px);align-content:start}
+.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin-top:clamp(18px,3svh,36px)}
+.stops button{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;height:128px;padding:0 0 8px;background:none;border:0;color:var(--ink);font:500 1.15rem/1.3 Mukta,"Mukta Stand-in",sans-serif;cursor:pointer;text-align:center}
+.stops i{display:block;flex:none;border-radius:6px;background:var(--off);transition:background .2s}
+.stops button:nth-child(1) i{height:18px}.stops button:nth-child(2) i{height:34px}.stops button:nth-child(3) i{height:50px}.stops button:nth-child(4) i{height:66px}.stops button:nth-child(5) i{height:82px}
+.stops button:hover{color:#fff}.stops button:hover i{background:#8b6a90}
+.stops button[aria-selected=true] i,.stops button:has(~[aria-selected=true]) i{background:var(--gold)}
+.stops button[aria-selected=true]{color:var(--accent);font-weight:700}
+.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px;padding-top:clamp(20px,3.5svh,36px);align-content:start}
 .panels{display:grid}.panel{grid-area:1/1}
 .panel p{line-height:1.5;margin-bottom:0}
-.finder .acts{margin-top:clamp(16px,3svh,36px)}
+.finder .acts{margin-top:clamp(20px,3.5svh,36px)}
 .panel[hidden]{visibility:hidden}
 .panel h3{margin-bottom:.35em}
 .panel .lv{color:var(--head);font-weight:700;margin:0 0 .4em}
-@media(max-width:800px){.stops{grid-template-columns:repeat(6,1fr);gap:4px 8px}.stops button{grid-column:span 2;padding:12px 2px;min-height:50px;line-height:1.25}.stops button:nth-child(n+4){grid-column:span 3}.panel{grid-template-columns:1fr;padding-top:28px}.panel[hidden]{display:none}.sky{margin-top:16px}.sky .disc circle{transform:scale(1.8)}#arc{stroke-width:5;stroke-dasharray:5 22}}
+@media(max-width:800px){.stops button{font-size:min(1rem,4.1vw)}.panel{grid-template-columns:1fr;gap:20px}.panel[hidden]{display:none}}
+.bars{display:block;overflow:visible}.bars rect{fill:var(--off)}.bars .on{fill:var(--accent)}
 /* new student offers: the first one is the easiest way in, so it gets the sun */
 .start{padding-block:clamp(52px,6vw,88px)}
 .start .head{display:block;margin-bottom:clamp(22px,2.6vw,36px)}.start .head p{margin:.5em 0 0;max-width:none}
@@ -236,7 +239,7 @@ details[open] summary{margin-bottom:8px}
 .card-c{background:var(--card);box-shadow:inset 0 0 0 1px var(--edge);border-radius:6px;padding:clamp(22px,2vw,30px);display:flex;flex-direction:column;align-items:flex-start}.card-c[hidden]{display:none}
 .card-c:target{box-shadow:0 0 0 2px var(--gold)}
 .pace{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;width:100%;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.97rem;color:var(--mid)}
-.pace svg{flex:none;width:130px;overflow:visible}
+.pace svg{flex:none;width:64px}
 .card-c h3{font-size:1.6rem}.card-c .lv{color:var(--head);font-weight:700;margin:.15em 0 0}
 .card-c>p{margin:.6em 0 0}.card-c>.lv{margin-top:.15em}
 .cues{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0}.cues li{padding:3px 12px;border-radius:99px;background:var(--chip);font-size:.95rem}
@@ -246,7 +249,7 @@ details[open] summary{margin-bottom:8px}
 @media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}.private{grid-column:auto}}@media(max-width:640px){.cards{grid-template-columns:1fr}.filter{gap:8px}.filter button{padding:8px 15px}}
 .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,1.8vw,24px)}
 .levels>div{background:var(--card);box-shadow:inset 0 0 0 1px var(--edge);border-radius:6px;padding:clamp(22px,2vw,30px)}
-.levels svg{display:block;width:100%;max-width:240px;margin-bottom:18px;overflow:visible}
+.levels svg{width:52px;margin-bottom:18px}
 .levels h3{margin-bottom:.4em}
 @media(max-width:1000px){.levels{grid-template-columns:1fr 1fr}}@media(max-width:560px){.levels{grid-template-columns:1fr}}
 .dates{columns:3;gap:32px;list-style:none;padding:0;margin:0}.dates li{padding:7px 0;break-inside:avoid;border-bottom:1px solid var(--line)}

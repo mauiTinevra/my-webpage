@@ -31,20 +31,10 @@ if(shots.length>1){
   const go=()=>{if(!off)load(1).catch(()=>{});queue()};
   document.readyState==='complete'?go():addEventListener('load',go);
 }
-// class finder: the sun climbs with the pace of the class
+// intensity picker: one level's classes at a time. The bars fill up in the stylesheet
 const tabs=$$('.stops button');
 if(tabs.length){
-  const disc=$('.disc'),arc=$('#arc');
-  // the sky is low so everything fits in a laptop window; phones have room for a steeper climb
-  if(matchMedia('(max-width:800px)').matches){$('.sky svg').setAttribute('viewBox','0 0 1148 340');arc.setAttribute('d','M115 262 C 420 256 700 190 1033 70')}
-  const len=arc.getTotalLength();
-  const pick=i=>{
-    tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!==i});
-    // the point on the path straight above the middle of tab i
-    const x=115+229.5*i;let lo=0,hi=len;for(let n=0;n<16;n++){const m=(lo+hi)/2;arc.getPointAtLength(m).x<x?lo=m:hi=m}
-    const p=arc.getPointAtLength(lo);
-    disc.style.transform=`translate(${p.x}px,${p.y}px)`;
-  };
+  const pick=i=>tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=k!==i});
   tabs.forEach((t,i)=>{
     t.addEventListener('click',()=>pick(i));
     t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const k=(i+d+tabs.length)%tabs.length;pick(k);tabs[k].focus()}});
