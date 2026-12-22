@@ -13,8 +13,6 @@
 .white{color-scheme:light;--ink:#33202f;--head:var(--night);--mid:#66505f;--line:#e4d9e6;--card:#fff;--chip:#f3ecf4;--edge:#cfbfd3;--off:#d9cbdc;--accent:var(--magenta);--btn:var(--magenta);--btn-h:#850c57;--btn-ink:#fff;background:var(--white);color:var(--ink)}
 *,*:before,*:after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
-/* keeps focused links clear of the phone booking bar */
-@media(max-width:760px){html{scroll-padding-bottom:84px}}
 body{margin:0;font:400 1.09rem/1.65 Mukta,"Mukta Stand-in",system-ui,sans-serif;color:var(--ink);background:var(--night)}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:Laila,"Laila Stand-in",Georgia,serif;font-weight:500;line-height:1.12;margin:0;text-wrap:balance;color:var(--head)}
@@ -24,7 +22,7 @@ h3{font-size:1.4rem;line-height:1.25}
 p{margin:0 0 1em;text-wrap:pretty}
 p:last-child{margin-bottom:0}
 a{color:var(--accent);text-underline-offset:.18em}
-a:not(.btn):hover{text-decoration-thickness:2px}summary:hover,.call:hover{text-decoration:underline;text-underline-offset:.18em}.logo:hover img{opacity:.75}.burger:hover{color:var(--accent)}.masonry button:hover{outline:3px solid var(--accent);outline-offset:-3px}.lb button:hover{background:var(--gold)}
+a:not(.btn):hover{text-decoration-thickness:2px}summary:hover{text-decoration:underline;text-underline-offset:.18em}.logo:hover img{opacity:.75}.burger:hover{color:var(--accent)}.masonry button:hover{outline:3px solid var(--accent);outline-offset:-3px}.lb button:hover{background:var(--gold)}
 a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:99;background:var(--night);padding:8px 14px}
 .wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--gut)}
@@ -52,7 +50,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
 .nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;padding:8px 0;white-space:nowrap;border-bottom:2px solid transparent}
 .nav a:not(.btn):hover,.nav a[aria-current]{border-color:var(--gold)}
 .nav .btn{white-space:nowrap;min-height:44px;padding:8px 22px}
-.burger{display:none}
+.burger,.nav .ring{display:none}
 /* in em, so large text gets the menu button before the links run out of room */
 @media(max-width:78.75em){
  .burger{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 6px;background:none;border:0;font:700 1.05rem Mukta,"Mukta Stand-in",sans-serif;color:var(--ink);cursor:pointer}
@@ -62,7 +60,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
  .nav.open{display:flex}
  .nav a:not(.btn){font:500 1.35rem Laila,"Laila Stand-in",serif;padding:13px 0;border-bottom:1px solid var(--line)}
  .nav a[aria-current]:not(.btn){color:var(--accent)}
- .nav .btn{margin-top:20px;min-height:52px}
+ .nav .btn{margin-top:20px;min-height:52px}.nav .ring{display:flex;margin-top:10px}
 }
 /* hero: the whole pose stays clear of text. Each photo is always as wide as the page, so only sky and ground are cropped, and the card overlaps the ground. 32.5vw is the height the tallest pose needs */
 .shots{position:relative;height:clamp(calc(32.5vw + 64px),calc(100svh - 330px),62vw);background:var(--night);overflow:hidden}
@@ -345,10 +343,8 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:block;padding:9
 .fine .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;padding-block:0}.fine .by{margin-left:auto}
 @media(max-width:960px){footer .wrap{grid-template-columns:1fr 1fr 1fr}.foot-lead{grid-column:1/-1}}
 @media(max-width:760px){
- footer:has(+.bar){padding-bottom:76px}footer:before{width:190vw;right:-90vw;bottom:-70vw}
- footer .wrap{grid-template-columns:1fr 1fr;gap:34px 20px}.foot-visit{grid-column:1/-1}footer:has(+.bar) .foot-lead .btn{display:none}.foot-lead img{width:200px}footer:has(+.bar) .big{margin-bottom:0}
+ footer:before{width:190vw;right:-90vw;bottom:-70vw}
+ footer .wrap{grid-template-columns:1fr 1fr;gap:34px 20px}.foot-visit{grid-column:1/-1}.foot-lead img{width:200px}
  .foot-visit br{display:none}.fine .by{margin-left:0}
 }
-.bar{display:none}
-@media(max-width:760px){/* a quiet link and one small button, lined up with the page edges. The space below keeps them clear of the iPhone home bar */.bar{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:auto 0 0;z-index:25;background:var(--bar);border-top:1px solid var(--line);padding:10px var(--gut) max(16px,env(safe-area-inset-bottom))}.bar{transition:transform .25s,visibility .25s}.bar.away,.top:has(.nav.open)~.bar{transform:translateY(100%);visibility:hidden}.bar .btn{min-height:44px;padding:8px 24px;font-size:1rem}.call{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding-right:20px;color:var(--ink);font-weight:500;text-decoration:none}.call svg{width:20px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
