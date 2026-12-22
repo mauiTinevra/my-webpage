@@ -159,7 +159,7 @@ details[open] summary{margin-bottom:8px}
 .picks label{display:grid;gap:4px;font-size:.95rem}
 .picks select{appearance:none;font:500 1.05rem Mukta,sans-serif;color:#fff;min-height:48px;min-width:200px;padding:8px 42px 8px 16px;border:1.5px solid #8b6a90;border-radius:10px;cursor:pointer;background:var(--night-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f8ab22' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 15px center/12px}
 .picks select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.week{position:sticky;top:77px;z-index:20;padding-block:10px 14px}.week[hidden]{display:none}
+.week{position:sticky;top:76px;margin-top:-1px;z-index:20;padding-block:10px 14px}.week[hidden]{display:none}
 .week .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(4px,1.5vw,20px)}
 .days{display:grid;grid-template-columns:repeat(7,1fr)}
 .days button{display:grid;justify-items:center;gap:3px;padding:4px 0;background:none;border:0;color:var(--on-night);font:500 .95rem/1.2 Mukta,sans-serif;cursor:pointer}
