@@ -74,7 +74,7 @@ function draw(){
   const count=list.filter(c=>ks.includes(c.day)).length;
   say(`${count} ${count===1?'class':'classes'} shown, ${date.format(noon(ks[0]))} to ${date.format(noon(ks.at(-1)))}`);
   wk.querySelector('.days').replaceChildren(...ks.map(k=>{
-    const b=el('button',{type:'button',disabled:!list.some(c=>c.day===k)},short.format(noon(k)),el('b',{textContent:num.format(noon(k))}));
+    const b=el('button',{type:'button',disabled:!list.some(c=>c.day===k)},short.format(noon(k))+' ',el('b',{textContent:num.format(noon(k))}));
     b.dataset.day=k;b.setAttribute('aria-label',`${short.format(noon(k))} ${num.format(noon(k))}, ${month.format(noon(k))}`);
     b.addEventListener('click',()=>{jumping=Date.now()+900;mark(k);box.querySelector(`[data-day="${k}"]`).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
     return b;
@@ -116,6 +116,6 @@ async function load(){
   byClass.disabled=byTeacher.disabled=false;draw();
 }
 // The day strip is there from the start, so nothing jumps when the classes arrive.
-if(wk)wk.querySelector('.days').replaceChildren(...Array.from({length:7},(_,i)=>plus(today,i)).map(k=>el('button',{type:'button',disabled:true},short.format(noon(k)),el('b',{textContent:num.format(noon(k))}))));
+if(wk)wk.querySelector('.days').replaceChildren(...Array.from({length:7},(_,i)=>plus(today,i)).map(k=>el('button',{type:'button',disabled:true},short.format(noon(k))+' ',el('b',{textContent:num.format(noon(k))}))));
 load();
 })();
