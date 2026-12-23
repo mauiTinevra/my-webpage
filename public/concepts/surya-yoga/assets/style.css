@@ -305,7 +305,7 @@ details[open] summary{margin-bottom:8px}
 .step:hover{background:var(--night-2)}.step:disabled{opacity:.3;cursor:default;background:none}
 .step svg{width:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .plan{padding-block:clamp(20px,3vw,40px) var(--sec);min-height:70vh}
-.plan-note{max-width:44em;margin-top:40px}
+.plan-note{max-width:44em;margin:40px auto 0;text-align:center;text-wrap:balance}
 .day{display:grid;grid-template-columns:minmax(190px,1fr) 3.4fr;gap:0 40px;padding-block:clamp(26px,3vw,44px);scroll-margin-top:178px}
 .day+.day{border-top:1px solid var(--line)}
 .day h2{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2}.day h2 span{display:block;font:400 1.05rem/1.5 Mukta,"Mukta Stand-in",sans-serif;letter-spacing:0;color:var(--mid)}
