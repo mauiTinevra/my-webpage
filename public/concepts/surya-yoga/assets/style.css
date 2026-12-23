@@ -186,6 +186,7 @@ a.offer{color:var(--ink);text-decoration:none;justify-content:center}a.offer:hov
 .packs .each{font-size:1.15rem}.packs .each b{color:var(--head)}
 .packs .save{margin:12px 0 10px;padding:3px 13px;border-radius:99px;background:var(--chip);color:var(--head);font-weight:700}
 .packs .exp{color:var(--mid);font-size:.97rem}
+.packs .btn{margin-top:20px}
 .packs .flag-best{margin:0 0 auto;padding-bottom:22px;color:var(--head);font-weight:700}
 /* a smaller sun here, so it stays clear of the words */
 @media(min-width:641px){.packs .first:before{width:210px;height:210px;top:-105px;right:-105px}}
