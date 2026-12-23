@@ -70,3 +70,12 @@ if(filter){
   addEventListener('hashchange',()=>{const c=cards.find(c=>'#'+c.id===location.hash);if(c&&c.hidden){only('');c.scrollIntoView()}});
   filter.hidden=false;
 }
+// home page rows of retreats and teachers: the arrows move a row by most of a screen
+const rowChecks=[...document.querySelectorAll('.faces,.tripline')].map(row=>{
+  const [back,on]=row.nextElementSibling.querySelectorAll('button');
+  const see=()=>{back.disabled=row.scrollLeft<4;on.disabled=row.scrollLeft+row.clientWidth>row.scrollWidth-4};
+  const go=d=>row.scrollBy({left:d*row.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  back.addEventListener('click',()=>go(-1));on.addEventListener('click',()=>go(1));
+  row.addEventListener('scroll',see,{passive:true});see();return see;
+});
+addEventListener('resize',()=>rowChecks.forEach(f=>f()));
