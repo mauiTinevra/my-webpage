@@ -201,20 +201,19 @@ a.offer{color:var(--ink);text-decoration:none;justify-content:center}a.offer:hov
 .face{flex:none;width:88px;height:88px;object-fit:cover;border-radius:50%}
 .bio-top{display:flex;align-items:center;gap:18px}
 .bio-top{align-self:start}
-/* home page: one row. Phones swipe it, wide screens show everyone */
+/* home page: three rows of three, and one row of nine on wide screens */
 .crew h2{margin-bottom:.7em}
-.faces{list-style:none;margin:0 calc(-1*var(--gut));padding:4px var(--gut);display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);scrollbar-width:none}.faces::-webkit-scrollbar{display:none}
-.faces li{flex:0 0 104px;scroll-snap-align:start}
+.faces{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 8px;max-width:600px}
 .faces a{display:block;color:inherit;text-decoration:none;text-align:center;line-height:1.3}
-.faces .face{width:96px;height:96px;margin:0 auto 8px;object-position:50% 20%}
-.faces b{display:block;font-size:1rem}.nb{white-space:nowrap}
+.faces .face{width:96px;height:auto;aspect-ratio:1;margin:0 auto 8px;object-position:50% 20%}
+.faces b{display:block;font-size:1rem;color:var(--head)}.nb{white-space:nowrap}
 .faces a:hover .face{box-shadow:0 0 0 3px var(--gold)}.faces a:hover b{text-decoration:underline;text-underline-offset:4px}
 .crew-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;min-height:48px}
 .crew-foot>a{font-weight:700;padding:10px 0}
 .crew-foot .go{display:flex;gap:10px}.crew-foot button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:2px solid var(--head);border-radius:50%;background:none;color:var(--head);cursor:pointer}
 .crew-foot button:hover{background:var(--chip)}.crew-foot button:disabled{border-color:var(--off);color:var(--off);background:none;cursor:default}
 .crew-foot svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:1101px){.faces{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));margin:0;padding:4px 0;overflow:visible}.crew-foot .go{display:none}}
+@media(min-width:1101px){.faces{grid-template-columns:repeat(9,minmax(0,1fr));max-width:none}}
 /* retreats: one wide photo card per trip, in a row that slides */
 .away h2{margin-bottom:.35em}.away .lead{margin-bottom:22px;max-width:none}
 .tripline{list-style:none;margin:0 calc(-1*var(--gut));padding:4px var(--gut);display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}.tripline::-webkit-scrollbar{display:none}
@@ -225,7 +224,7 @@ a.offer{color:var(--ink);text-decoration:none;justify-content:center}a.offer:hov
 .tripline b{display:flex;align-items:center;gap:10px;font:500 1.28rem/1.25 Laila,"Laila Stand-in",serif;color:var(--head);margin-bottom:4px}.tripline .flag{width:32px;height:24px;border-radius:3px;flex:none}
 .tripline .cost{margin-top:4px}.tripline .cost strong{color:var(--head);margin-right:.4em}.tripline .cost span{color:var(--mid)}
 .tripline a:hover b{color:var(--accent)}
-.away .crew-foot{margin-top:18px}.away .crew-foot .btn{padding-inline:24px;color:var(--btn-ink);font-weight:700}.away .crew-foot .go{display:flex}
+.away .crew-foot{margin-top:18px}.away .crew-foot .btn{padding-inline:24px;color:var(--btn-ink);font-weight:700}
 /* every teacher fits in one overview, so no list of names is needed above it */
 .bios{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,1.8vw,24px)}
 .bio{background:var(--card);box-shadow:inset 0 0 0 1px var(--edge);border-radius:6px;padding:clamp(22px,2vw,30px);scroll-margin-top:100px}.bio:target{box-shadow:0 0 0 2px var(--gold)}
