@@ -4,30 +4,6 @@ const b=$('.burger'),n=$('.nav');
 const menu=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.addEventListener('click',()=>menu(!n.classList.contains('open')));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){menu(false);b.focus()}});
-// home page photos take turns. The next one loads only when it is about to be needed; still until asked for people who prefer less motion
-const shots=$$('.shots img'),hold=$('.hold');
-if(shots.length>1){
-  let at=0,timer,off=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const load=i=>{const m=shots[i];if(m.dataset.srcset){m.srcset=m.dataset.srcset;delete m.dataset.srcset}return m.decode()};
-  const queue=()=>{clearTimeout(timer);if(!off&&!document.hidden)timer=setTimeout(turn,6000)};
-  const turn=async()=>{
-    const i=(at+1)%shots.length;
-    try{await load(i)}catch{return queue()}
-    if(off||document.hidden)return;
-    shots.forEach((m,k)=>{m.classList.toggle('was',k===at);if(k!==at){m.classList.remove('on');m.hidden=k!==i}});
-    void shots[i].offsetWidth;
-    shots[at].classList.remove('on');shots[i].classList.add('on');at=i;
-    shots.forEach((m,k)=>m.setAttribute('aria-hidden',k!==at));
-    load((at+1)%shots.length).catch(()=>{});
-    queue();
-  };
-  const label=()=>{hold.classList.toggle('off',off);hold.setAttribute('aria-label',off?'Play the photo slideshow':'Pause the photo slideshow')};
-  hold.addEventListener('click',()=>{off=!off;label();off?clearTimeout(timer):turn()});
-  document.addEventListener('visibilitychange',queue);
-  label();hold.hidden=false;
-  const go=()=>{if(!off)load(1).catch(()=>{});queue()};
-  document.readyState==='complete'?go():addEventListener('load',go);
-}
 // intensity picker: one level's classes at a time. The bars fill up in the stylesheet
 const tabs=$$('.stops button');
 if(tabs.length){

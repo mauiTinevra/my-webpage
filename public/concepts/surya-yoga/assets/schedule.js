@@ -139,9 +139,9 @@ async function load(){
   }catch(err){console.error(err);soonest(false);fail();return}
   soonest(true,complete);
   if(box.dataset.next){
-    const soon=all.filter(c=>!c.cancelled).slice(0,+box.dataset.next),now=document.querySelector('.now a');
+    const soon=all.filter(c=>!c.cancelled).slice(0,+box.dataset.next),now=document.querySelector('.now span');
     // home page: the very next class, said at the top of the page
-    if(now&&soon.length){const c=soon[0],d=new Date(c.start);now.textContent=`Next class: ${c.day===today?'today':c.day===plus(today,1)?'tomorrow':dayName.format(d)} at ${clock.format(d)}, ${c.name}`}
+    if(now&&soon.length){const c=soon[0],d=new Date(c.start);now.textContent=`${c.day===today?'Today':c.day===plus(today,1)?'Tomorrow':dayName.format(d)}, ${clock.format(d)}`}
     soon.length?box.replaceChildren(el('ul',{className:'slots'},...soon.map(c=>slot(c,true)))):fail();
     return;
   }
