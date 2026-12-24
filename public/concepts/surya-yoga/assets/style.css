@@ -62,24 +62,30 @@ a:focus-visible,button:focus-visible,summary:focus-visible,.strip:focus-visible{
  .nav a[aria-current]:not(.btn){color:var(--accent)}
  .nav .btn{margin-top:20px;min-height:52px}.nav .ring{display:flex;margin-top:10px}
 }
-/* hero: one photo with the headline in its sky. In the photo the feet are 32.5vw from the top and the heads end at 62vw, at full page width.
-   --sky is the room kept above the feet for the headline, so the words never touch anyone. The photo is moved up to match */
-.pic{--sky:clamp(118px,8.4vw,150px);position:relative;overflow:hidden;background:#1d4f94;height:calc(var(--sky) + clamp(31.5vw,calc(100svh - 200px - var(--sky)),42vw))}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% calc(var(--sky) - 32.5vw)}
-.pic .wrap{position:relative;padding-top:clamp(24px,2.6vw,44px)}
-.pic h1{color:#fff;font-size:clamp(1.9rem,2.7vw,3rem)}
-.hero{position:relative}
-.hero .acts{margin:0}
-.hero .now{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(28px,4vw,64px)}
+/* hero: photos that take turns, with the words under them so the whole pose stays clear. Each photo is as wide as the page, so only sky and ground are cropped. 32.5vw is the height the tallest pose needs */
+.shots{position:relative;height:clamp(32.5vw,calc(100svh - 330px),62vw);background:var(--night);overflow:hidden}
+.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 43%;opacity:0}
+.shots .was{opacity:1}
+.shots .on{opacity:1;z-index:1;transition:opacity 1.8s ease}
+.shots .hero-warriors{object-position:50% 43%}
+.shots .hero-headstands{object-position:50% 73%}
+.shots .hero-shala{object-position:50% 72%}
+.hold{position:absolute;z-index:2;right:16px;bottom:16px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgba(42,15,47,.72);color:#fff;cursor:pointer}
+.hold:hover{background:var(--night)}
+.hold svg{display:block;width:20px;margin:auto;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hold .go,.hold.off .ii{display:none}.hold.off .go{display:block;fill:currentColor}
+.under{padding-block:clamp(22px,2.4vw,36px) 6px}
+.lead-in{display:flex;align-items:center;justify-content:space-between;gap:16px clamp(28px,4vw,64px)}
+.hero h1{font-size:clamp(2rem,2.8vw,3rem)}
+.hero .acts{margin:0;flex:none}
+.hero .now{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(28px,4vw,64px);margin-top:8px}
 .now a{display:flex;align-items:center;gap:12px;min-height:76px;color:var(--head);text-decoration:none;line-height:1.3}
 .now b{flex:1}.now span{color:var(--mid);font-size:1rem;text-align:right}
 .now svg{flex:none;width:20px;fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .now a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
-/* wide screens: the buttons sit beside the headline, in the sky, so they are in view on a short laptop too */
-@media(min-width:901px){.pic h1{max-width:calc(100% - 370px)}.hero .acts{--accent:var(--gold);--btn:var(--gold);--btn-h:#ffc457;--btn-ink:var(--night);--head:#fff;--chip:rgba(255,255,255,.16);position:absolute;z-index:1;top:clamp(20px,2.4vw,42px);right:max(var(--gut),calc(50vw - 680px + var(--gut)));flex-wrap:nowrap}}
-@media(max-width:900px){.pic{--sky:150px}.pic h1{font-size:2.5rem}.under{padding-block:24px 8px}.hero .now{grid-template-columns:1fr;margin-top:12px}.now a{min-height:54px}.now a+a{border-top:1px solid var(--line)}}
-/* phones: the photo is taller than it is wide, so it is cropped at the sides, close around the four of them */
-@media(max-width:600px){.pic{height:clamp(370px,calc(100svh - 250px),500px)}.pic img{object-position:44% 100%}.pic h1{font-size:min(11vw,2.2rem)}}
+@media(max-width:900px){.lead-in{display:block}.hero .acts{margin-top:18px}.hero .now{grid-template-columns:1fr;margin-top:12px}.now a{min-height:54px}.now a+a{border-top:1px solid var(--line)}}
+/* phones: the whole photo, uncropped */
+@media(max-width:600px){.shots{height:75vw}.hold{right:12px;bottom:12px}.hero h1{font-size:min(10.4vw,2.2rem)}}
 /* the next classes, where the studio is, and what to know before coming */
 .today{padding-block:clamp(48px,5.5vw,84px)}
 .today h2{font-size:clamp(1.8rem,2.8vw,2.6rem)}
