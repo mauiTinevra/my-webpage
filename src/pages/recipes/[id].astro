@@ -52,7 +52,10 @@ const schema = {
 
     {dishes.map((d) => (
       <section class="r-dish" id={slug(d.name)} aria-labelledby={`${slug(d.name)}-title`}>
-        <h2 id={`${slug(d.name)}-title`}>{d.name}</h2>
+        <div class="r-top">
+          <h2 id={`${slug(d.name)}-title`}>{d.name}</h2>
+          {d.photo && <Image class="r-photo" src={d.photo} alt={d.photoAlt ?? d.name} widths={[480, 900]} sizes="(max-width: 900px) 100vw, 40vw" />}
+        </div>
         <div class="r-cols">
           <div class="r-needs">
             <h3>Ingredients</h3>
@@ -62,7 +65,6 @@ const schema = {
             <h3>Method</h3>
             <ol>{d.steps.map((x) => <li>{x}</li>)}</ol>
           </div>
-          {d.photo && <Image class="r-photo" src={d.photo} alt={d.photoAlt ?? d.name} widths={[480, 900]} sizes="(max-width: 900px) 100vw, 33vw" />}
         </div>
       </section>
     ))}
@@ -89,19 +91,21 @@ const schema = {
   dd { margin: 0 0 0.6rem; }
   .r-note { margin: 2rem 0 0; font-size: 1.25rem; }
 
-  .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.75rem, 3vw, 3rem); align-items: start; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+  /* Each dish opens with a white box: its name in black, and its photo. */
+  .r-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: center; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 1.4rem; background: var(--paper); color: var(--ink); }
+  .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(1.75rem, 3vw, 3rem); align-items: start; margin-top: clamp(1.25rem, 2vw, 1.75rem); }
   .r-needs { padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: 1.4rem; background: var(--pink); color: var(--ink); }
   .r-needs h3 { color: inherit; }
   .r-needs ul, .r-how ol { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
   .r-how ol { gap: 0.9rem; padding-left: 1.6rem; list-style: decimal; }
   /* Food photos are square, centered on the plate, and shown as circles. */
-  .r-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .r-photo { display: block; width: clamp(18rem, 32vw, 28rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 
   @media (max-width: 900px) {
-    .r-cols { grid-template-columns: 1fr; }
+    .r-cols, .r-top { grid-template-columns: minmax(0, 1fr); }
     h1 { padding-top: 1.25rem; }
     .r-menu dl { grid-template-columns: 1fr 1fr; }
-    .r-photo { order: -1; max-width: 26rem; margin-inline: auto; }
+    .r-photo { width: min(100%, 26rem); margin-inline: auto; }
   }
-  @media (max-width: 520px) { .r-menu dl { grid-template-columns: 1fr; gap: 1.75rem; } }
+  @media (max-width: 520px) { .r-top h2 { font-size: 1.65rem; } .r-menu dl { grid-template-columns: 1fr; gap: 1.75rem; } }
 </style>
