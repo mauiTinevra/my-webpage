@@ -144,14 +144,34 @@ const cards = homeOrder.map((id) => work.find((w) => w.id === id)!).map((w, i) =
     <div class="b-about-words">
       <h2 class="b-title" id="about-title">About</h2>
       <p class="b-lead">
-        I'm Maui Tinevra, a former software engineer at Uber with a passion for visual art. I'm Mexican, Italian and Korean, and I
-        practice Ashtanga yoga. You work with me directly, from the first call to launch day.
+        I'm Maui Tinevra. I'm Mexican, Italian and Korean, and I was raised in a border town: El Paso, Texas.
+      </p>
+      <p>
+        I've always been an entrepreneur. I've sold apps, perfume, ShamWows and fashion. Software was my education, and I was a
+        software engineer at Uber, but I've spent my life bouncing between art forms: painting, fashion, interior design, graphic
+        design and <a href="/recipes">cooking</a>. Now I make software of my own.
+      </p>
+      <p>
+        If you've put time, effort and dedication into your craft, you deserve great software. I love helping people who don't have
+        my expertise, and I'd love to be part of your story. You work with me directly, from the first call to launch day.
       </p>
       <p><a href="/art">See my art</a>, read the <a href="/journal">journal</a>, or try the <a href="/street">interactive site</a>.</p>
     </div>
     <div class="b-photos">
       <figure class="b-photo"><Image src={yellowWall} alt="Maui crouching in front of a yellow wall" widths={[320, 520]} sizes="(max-width: 760px) 45vw, 260px" /></figure>
       <figure class="b-photo b-photo-low"><Image src={crow} alt="Maui in crow pose on a yoga mat in front of a graffiti wall" widths={[320, 520]} sizes="(max-width: 760px) 45vw, 260px" /></figure>
+    </div>
+    <div class="b-values">
+      <ul role="list" aria-label="My core values">
+        <li>Curiosity</li>
+        <li>Merriment</li>
+        <li>Courage</li>
+        <li>Humbleness</li>
+      </ul>
+      <p class="b-lead">
+        Lately I've stopped chasing the idea of self-improvement. I practice Ashtanga yoga, and I focus on being present, with a clear
+        intention behind my actions. I believe love is the best intention to operate on.
+      </p>
     </div>
   </section>
 
@@ -318,6 +338,10 @@ const cards = homeOrder.map((id) => work.find((w) => w.id === id)!).map((w, i) =
   .b-photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
   .b-photo-low { margin-top: 3rem; }
 
+  .b-values { grid-column: 1 / -1; }
+  .b-values ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin: 0; padding: 0; list-style: none; }
+  .b-values li { font-family: var(--display); font-weight: 800; font-stretch: 118%; font-size: clamp(2.5rem, 6.4vw, 5.5rem); line-height: 1.12; letter-spacing: -0.04em; }
+  .b-values .b-lead { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; }
   .b-contact { background: var(--yellow); }
   .b-contact p { max-width: 40rem; }
   .b-contact .b-lead { margin: 1.5rem 0 0; }
@@ -339,6 +363,7 @@ const cards = homeOrder.map((id) => work.find((w) => w.id === id)!).map((w, i) =
       .b-work, .b-services { grid-template-columns: 1fr; }
     .b-about, .b-street { grid-template-columns: 1fr; }
     .b-photos { max-width: 26rem; }
+    .b-values ul { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     .btn, .b-card img { transition: none; translate: 0 0; }
