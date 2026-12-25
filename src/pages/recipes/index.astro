@@ -33,13 +33,13 @@ const colors = ['var(--orange)', 'var(--yellow)', 'var(--pink)', 'var(--green)',
   h1 { font-size: clamp(3rem, 6.6vw, 6.75rem); line-height: 1.02; letter-spacing: -0.04em; }
   .r-intro { margin: 1rem 0 0; color: var(--muted); font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
   ul { display: grid; gap: 1.4rem; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; list-style: none; }
-  .r-card { display: grid; grid-template-columns: 1fr 1fr; border-radius: 1.4rem; overflow: hidden; background: var(--field); color: var(--ink); text-decoration: none; }
-  .r-words { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.45; }
+  .r-card { display: grid; align-items: center; grid-template-columns: 1fr 1fr; border-radius: 1.4rem; overflow: hidden; background: var(--field); color: var(--ink); text-decoration: none; }
+  .r-words { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.45; }
   .r-name { font-family: var(--display); font-weight: 800; font-stretch: 118%; font-size: clamp(1.9rem, 3.8vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; }
   .r-card:hover .r-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
-  .r-card img { display: block; width: 100%; height: 100%; max-height: 34rem; object-fit: cover; }
+  .r-card img { display: block; justify-self: center; width: min(100% - 3rem, 30rem); height: auto; margin: 1.5rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
   @media (max-width: 760px) {
     .r-card { grid-template-columns: 1fr; }
-    .r-card img { aspect-ratio: 4 / 3; order: -1; }
+    .r-card img { order: -1; margin-bottom: 0; }
   }
 </style>

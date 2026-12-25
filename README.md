@@ -30,7 +30,7 @@ To add a row, create another component in that folder and place it in `src/pages
 | The pitch and contact email on the last page | `src/components/SellPage.astro` |
 | Blog posts | add a Markdown file to `src/content/blog/` |
 | Journal entries | add a Markdown file to `src/content/journal/` |
-| Recipes | add a YAML file to `src/content/recipes/` (copy `christmas-dinner.yaml`), photos in `src/assets/recipes/` |
+| Recipes | add a YAML file to `src/content/recipes/` (copy `christmas-dinner.yaml`), square photos centered on the plate in `src/assets/recipes/` (shown as circles) |
 | Art | drop images into `src/assets/art/` (the file name becomes the caption) |
 | Code projects | `src/data/projects.json` |
 | Paintings in the living room | `src/assets/room/` |
