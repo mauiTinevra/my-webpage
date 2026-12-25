@@ -39,6 +39,8 @@ dishes:
       - Remove the cheese rind and whip the interior with cream.
       - Spread the cheese on each plate, top with beet wedges, drizzle with balsamic glaze and finish with pistachios.
   - name: Hickory-Smoked Ham with Pineapple-Chipotle Glaze
+    photo: ../../assets/recipes/christmas-ham.jpg
+    photoAlt: Glazed ham with a pineapple ring, served with potato gratin and green beans
     ingredients:
       - 8.5 lb fully cooked bone-in ham
       - 1 fresh pineapple
