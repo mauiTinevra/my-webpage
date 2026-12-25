@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../site';
+
+export async function getStaticPaths() {
+  return (await getCollection('recipes')).map((recipe) => ({ params: { id: recipe.id }, props: { recipe } }));
+}
+
+const { title, date, summary, serves, photo, photoAlt, menuTitle, menu, note, dishes } = Astro.props.recipe.data;
+const colors = ['var(--pink)', 'var(--orange)', 'var(--yellow)', 'var(--green)', 'var(--lilac)'];
+const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Lets search engines read each dish as a recipe.
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': dishes.map((d) => ({
+    '@type': 'Recipe',
+    name: d.name,
+    author: { '@type': 'Person', name: site.name },
+    datePublished: date.toISOString().slice(0, 10),
+    image: new URL((d.photo ?? photo).src, Astro.site),
+    recipeIngredient: d.ingredients,
+    recipeInstructions: d.steps.map((text) => ({ '@type': 'HowToStep', text })),
+  })),
+};
+---
+
+<Base title={title} description={summary} schema={schema} bare>
+  <article>
+    <header class="r-hero">
+      <div class="r-words">
+        <a href="/recipes">All recipes</a>
+        <h1>{title}</h1>
+        <p>{serves}</p>
+      </div>
+      <Image src={photo} alt={photoAlt} widths={[480, 900]} sizes="(max-width: 900px) 100vw, 50vw" loading="eager" />
+    </header>
+
+    {menu && (
+      <section class="r-menu" aria-labelledby="menu-title">
+        <h2 id="menu-title">{menuTitle}</h2>
+        <dl>
+          {menu.map((m) => (
+            <div>
+              <dt>{m.course}</dt>
+              {m.items.map((x) => <dd>{x}</dd>)}
+            </div>
+          ))}
+        </dl>
+        {note && <p class="r-note">{note}</p>}
+      </section>
+    )}
+
+    {dishes.map((d, i) => (
+      <section class="r-dish" id={slug(d.name)} aria-labelledby={`${slug(d.name)}-title`}>
+        <h2 id={`${slug(d.name)}-title`}>{d.name}</h2>
+        <div class="r-cols">
+          <div class="r-needs" style={`--field: ${colors[i % colors.length]}`}>
+            <h3>Ingredients</h3>
+            <ul>{d.ingredients.map((x) => <li>{x}</li>)}</ul>
+          </div>
+          <div class="r-how">
+            <h3>Method</h3>
+            <ol>{d.steps.map((x) => <li>{x}</li>)}</ol>
+          </div>
+          {d.photo && <Image class="r-photo" src={d.photo} alt={d.photoAlt ?? d.name} widths={[480, 900]} sizes="(max-width: 900px) 100vw, 33vw" />}
+        </div>
+      </section>
+    ))}
+  </article>
+</Base>
+
+<style>
+  .r-hero { display: grid; grid-template-columns: 1fr 1fr; background: var(--orange); }
+  .r-hero .r-words { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge) clamp(2rem, 4vw, 3.5rem); }
+  .r-hero a { font-weight: 600; }
+  .r-hero h1 { margin-top: auto; padding-top: 2.5rem; font-size: clamp(2.6rem, 5.6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .r-hero p { margin: 1.25rem 0 0; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.4; }
+  .r-hero img { display: block; width: 100%; height: 100%; max-height: 42rem; object-fit: cover; }
+
+  .r-menu, .r-dish { padding: clamp(2.75rem, 6vw, 5rem) var(--edge); }
+  h2 { max-width: 20ch; font-size: clamp(1.9rem, 4vw, 3.4rem); line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
+  h3 { margin: 0 0 0.9rem; font-family: var(--reading); font-size: 1.05rem; font-weight: 600; font-stretch: normal !important; letter-spacing: 0 !important; }
+  .r-menu { background: var(--ink); color: var(--paper); }
+  .r-menu dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: clamp(1.75rem, 3vw, 2.75rem) 0 0; }
+  .r-menu dt { margin-bottom: 0.6rem; font-weight: 600; color: var(--yellow); }
+  .r-menu dd { margin: 0 0 0.5rem; line-height: 1.45; }
+  .r-note { margin: 2rem 0 0; font-size: 1.2rem; }
+
+  .r-dish + .r-dish { padding-top: 0; }
+  .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .r-needs { padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: 1.4rem; background: var(--field); }
+  .r-needs ul { margin: 0; padding: 0; list-style: none; }
+  .r-needs li { padding: 0.55rem 0; border-top: 1.5px solid var(--ink); line-height: 1.4; }
+  .r-how { padding-top: clamp(1.25rem, 2vw, 1.75rem); }
+  .r-how ol { display: grid; gap: 0.9rem; margin: 0; padding-left: 1.6rem; line-height: 1.55; font-size: 1.12rem; }
+  .r-how li::marker { font-weight: 700; }
+  .r-photo { display: block; width: 100%; height: auto; border-radius: 1.4rem; }
+
+  @media (max-width: 900px) {
+    .r-hero, .r-cols { grid-template-columns: 1fr; }
+    .r-hero img { order: -1; aspect-ratio: 1; }
+    .r-hero h1 { padding-top: 1.25rem; }
+    .r-menu dl { grid-template-columns: 1fr 1fr; }
+    .r-photo { order: -1; }
+    .r-how { padding-top: 0; }
+  }
+  @media (max-width: 520px) { .r-menu dl { grid-template-columns: 1fr; gap: 1.4rem; } }
+</style>

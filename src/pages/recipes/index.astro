@@ -1,0 +1,45 @@
+---
+// Every file in src/content/recipes/ shows up here, newest first.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+
+const recipes = (await getCollection('recipes')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const colors = ['var(--orange)', 'var(--yellow)', 'var(--pink)', 'var(--green)', 'var(--lilac)'];
+---
+
+<Base title="Recipes" description="Food Maui Tinevra cooks at home, with ingredients and steps." bare>
+  <div class="r-list">
+    <h1>Recipes</h1>
+    <p class="r-intro">What I cook at home.</p>
+    <ul role="list">
+      {recipes.map((r, i) => (
+        <li>
+          <a class="r-card" href={`/recipes/${r.id}`} style={`--field: ${colors[i % colors.length]}`}>
+            <span class="r-words">
+              <span class="r-name">{r.data.title}</span>
+              <span>{r.data.summary}</span>
+            </span>
+            <Image src={r.data.photo} alt={r.data.photoAlt} widths={[480, 900]} sizes="(max-width: 760px) 100vw, 50vw" loading="eager" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>
+
+<style>
+  .r-list { padding: clamp(2.5rem, 6vw, 5rem) var(--edge) clamp(3.5rem, 8vw, 7rem); }
+  h1 { font-size: clamp(3rem, 6.6vw, 6.75rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .r-intro { margin: 1rem 0 0; color: var(--muted); font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+  ul { display: grid; gap: 1.4rem; margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; list-style: none; }
+  .r-card { display: grid; grid-template-columns: 1fr 1fr; border-radius: 1.4rem; overflow: hidden; background: var(--field); color: var(--ink); text-decoration: none; }
+  .r-words { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.45; }
+  .r-name { font-family: var(--display); font-weight: 800; font-stretch: 118%; font-size: clamp(1.9rem, 3.8vw, 3.5rem); line-height: 1.04; letter-spacing: -0.035em; }
+  .r-card:hover .r-name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+  .r-card img { display: block; width: 100%; height: 100%; max-height: 34rem; object-fit: cover; }
+  @media (max-width: 760px) {
+    .r-card { grid-template-columns: 1fr; }
+    .r-card img { aspect-ratio: 4 / 3; order: -1; }
+  }
+</style>

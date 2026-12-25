@@ -1,0 +1,81 @@
+title: Maui’s Christmas Dinner 🎄
+date: 2026-12-24
+summary: Roasted beets with whipped Humboldt Fog, pineapple-chipotle ham, Gruyère potato gratin and haricots verts almondine.
+serves: Serves 4, with plenty of leftover ham.
+photo: ../../assets/recipes/christmas-ham.jpg
+photoAlt: Glazed ham with a pineapple ring, potato gratin and green beans with almonds on a white plate
+menuTitle: Christmas Eve Dinner
+menu:
+  - course: First course
+    items:
+      - Roasted beets with whipped Humboldt Fog, pistachios & balsamic glaze
+  - course: Main course
+    items:
+      - Pineapple-chipotle glazed ham
+      - Gruyère potato gratin
+      - Haricots verts almondine
+      - Cornbread
+  - course: Dessert
+    items:
+      - Cheesecake with red berries
+  - course: Wine selection
+    items:
+      - Belle Glos Clark & Telephone Pinot Noir, Santa Maria Valley
+      - Austin Cabernet Sauvignon, Paso Robles
+note: Made with love for my family.
+dishes:
+  - name: Roasted Beet & Whipped Humboldt Fog Salad
+    photo: ../../assets/recipes/christmas-beets.jpg
+    photoAlt: Roasted beet wedges over whipped goat cheese with balsamic glaze and chopped pistachios
+    ingredients:
+      - 3 large beets
+      - 220 g Humboldt Fog goat cheese
+      - 40 ml heavy cream
+      - ¼ cup chopped pistachios
+      - Olive oil, balsamic glaze and salt
+    steps:
+      - Halve the beets, season with olive oil and salt, cover with foil and roast at 325°F until knife-tender.
+      - Peel and cut into wedges.
+      - Remove the cheese rind and whip the interior with cream.
+      - Spread the cheese on each plate, top with beet wedges, drizzle with balsamic glaze and finish with pistachios.
+  - name: Hickory-Smoked Ham with Pineapple-Chipotle Glaze
+    ingredients:
+      - 8.5 lb fully cooked bone-in ham
+      - 1 fresh pineapple
+      - 4 cups pineapple juice
+      - 1½ cups brown sugar
+      - 90 g Dijon mustard
+      - 1–2 chipotle peppers in adobo
+      - ½ tsp ground cloves
+    steps:
+      - Score the ham, place cut-side down in a roasting pan with ½ cup water, cover and heat at 325°F.
+      - Simmer the juice, sugar, mustard, chipotle and cloves until syrupy. Reserve half for serving.
+      - During the final 30 minutes, uncover the ham, brush generously with glaze and add pineapple slices.
+      - Reheat to the package’s recommended internal temperature (140°F for original factory-packaged fully cooked ham).
+      - Rest 15 minutes before carving.
+  - name: Gruyère Potato Gratin
+    ingredients:
+      - 900 g Yukon Gold potatoes
+      - 170 g Gruyère, grated
+      - 430 ml heavy cream
+      - 2 garlic cloves
+      - Fresh thyme
+      - Butter, salt and pepper
+    steps:
+      - Peel and thinly slice the potatoes.
+      - Layer in a buttered baking dish with Gruyère, salt, pepper and thyme.
+      - Warm the cream with minced garlic and pour over the potatoes.
+      - Cover and bake at 325°F until tender, approximately 60–90 minutes.
+      - Uncover and broil until golden.
+  - name: Haricots Verts Almondine
+    ingredients:
+      - 450 g French green beans
+      - ⅓ cup sliced almonds
+      - ½ large shallot, minced
+      - 3 tbsp unsalted butter
+      - 1 lemon
+      - Salt and pepper
+    steps:
+      - Blanch the beans for 3–4 minutes, then shock in ice water. Drain and dry.
+      - Sauté shallot and almonds in butter until fragrant and golden.
+      - Toss in the beans, finish with lemon juice and zest, and season to taste.
