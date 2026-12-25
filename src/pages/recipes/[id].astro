@@ -9,7 +9,6 @@ export async function getStaticPaths() {
 }
 
 const { title, date, summary, serves, photo, photoAlt, menuTitle, menu, note, dishes } = Astro.props.recipe.data;
-const colors = ['var(--pink)', 'var(--orange)', 'var(--yellow)', 'var(--green)', 'var(--lilac)'];
 const slug = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Lets search engines read each dish as a recipe.
 const schema = {
@@ -27,7 +26,7 @@ const schema = {
 ---
 
 <Base title={title} description={summary} schema={schema} bare>
-  <article>
+  <article class="r-page">
     <header class="r-hero">
       <div class="r-words">
         <a href="/recipes">All recipes</a>
@@ -52,11 +51,11 @@ const schema = {
       </section>
     )}
 
-    {dishes.map((d, i) => (
+    {dishes.map((d) => (
       <section class="r-dish" id={slug(d.name)} aria-labelledby={`${slug(d.name)}-title`}>
         <h2 id={`${slug(d.name)}-title`}>{d.name}</h2>
         <div class="r-cols">
-          <div class="r-needs" style={`--field: ${colors[i % colors.length]}`}>
+          <div class="r-needs">
             <h3>Ingredients</h3>
             <ul>{d.ingredients.map((x) => <li>{x}</li>)}</ul>
           </div>
@@ -72,42 +71,39 @@ const schema = {
 </Base>
 
 <style>
-  .r-hero { display: grid; grid-template-columns: 1fr 1fr; background: var(--orange); }
-  .r-hero .r-words { display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge) clamp(2rem, 4vw, 3.5rem); }
-  .r-hero a { font-weight: 600; }
-  .r-hero h1 { margin-top: auto; padding-top: 2.5rem; font-size: clamp(2.6rem, 5.6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.04em; }
-  .r-hero p { margin: 1.25rem 0 0; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.4; }
+  /* One look for all recipes: black page, yellow labels, plain white text, round photos. */
+  .r-page { background: var(--ink); color: var(--paper); border-bottom: 1px solid rgb(251 250 247 / 0.25); padding-bottom: clamp(1rem, 3vw, 2rem); }
+  .r-page a { color: inherit; font-weight: 600; }
+  .r-page :focus-visible { outline-color: var(--yellow); }
+
+  .r-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .r-words { align-self: stretch; display: flex; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.5rem) var(--edge) clamp(2rem, 4vw, 3.5rem); }
+  .r-words a { align-self: flex-start; }
+  h1 { margin-top: auto; padding-top: 2.5rem; font-size: clamp(2.6rem, 5.6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.04em; }
+  .r-words p { margin: 1.25rem 0 0; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.4; }
   /* Food photos are square, centered on the plate, and shown as circles. */
-  .r-hero { align-items: center; }
-  .r-hero .r-words { align-self: stretch; }
   .r-hero img { display: block; justify-self: center; width: min(100% - 2 * var(--edge), 36rem); height: auto; margin-block: clamp(1.5rem, 3vw, 2.5rem); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 
-  .r-menu, .r-dish { padding: clamp(2.75rem, 6vw, 5rem) var(--edge); }
+  .r-menu, .r-dish { padding: clamp(2.25rem, 4.5vw, 4rem) var(--edge); }
   h2 { max-width: 20ch; font-size: clamp(1.9rem, 4vw, 3.4rem); line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
-  h3 { margin: 0 0 0.9rem; font-family: var(--reading); font-size: 1.05rem; font-weight: 600; font-stretch: normal !important; letter-spacing: 0 !important; }
-  .r-menu { background: var(--ink); color: var(--paper); }
+  h3, dt { margin: 0 0 0.9rem; color: var(--yellow); font-family: var(--reading); font-size: 1.15rem; font-weight: 600; line-height: 1.4; }
+  .r-page h3 { font-stretch: normal; letter-spacing: 0; }
   .r-menu dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin: clamp(1.75rem, 3vw, 2.75rem) 0 0; }
-  .r-menu dt { margin-bottom: 0.6rem; font-weight: 600; color: var(--yellow); }
-  .r-menu dd { margin: 0 0 0.5rem; line-height: 1.45; }
-  .r-note { margin: 2rem 0 0; font-size: 1.2rem; }
+  dd, li { font-size: 1.12rem; line-height: 1.45; }
+  dd { margin: 0 0 0.6rem; }
+  .r-note { margin: 2rem 0 0; font-size: 1.25rem; }
 
-  .r-dish + .r-dish { padding-top: 0; }
-  .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
-  .r-needs { padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: 1.4rem; background: var(--field); }
-  .r-needs ul { margin: 0; padding: 0; list-style: none; }
-  .r-needs li { padding: 0.55rem 0; border-top: 1.5px solid var(--ink); line-height: 1.4; }
-  .r-how { padding-top: clamp(1.25rem, 2vw, 1.75rem); }
-  .r-how ol { display: grid; gap: 0.9rem; margin: 0; padding-left: 1.6rem; line-height: 1.55; font-size: 1.12rem; }
-  .r-how li::marker { font-weight: 700; }
+  .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.75rem, 3vw, 3rem); align-items: start; margin-top: clamp(1.75rem, 3vw, 2.75rem); }
+  .r-needs ul, .r-how ol { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  .r-how ol { gap: 0.9rem; padding-left: 1.6rem; list-style: decimal; }
   .r-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 
   @media (max-width: 900px) {
     .r-hero, .r-cols { grid-template-columns: 1fr; }
     .r-hero img { order: -1; margin-bottom: 0; }
-    .r-hero h1 { padding-top: 1.25rem; }
+    h1 { padding-top: 1.25rem; }
     .r-menu dl { grid-template-columns: 1fr 1fr; }
     .r-photo { order: -1; max-width: 26rem; margin-inline: auto; }
-    .r-how { padding-top: 0; }
   }
-  @media (max-width: 520px) { .r-menu dl { grid-template-columns: 1fr; gap: 1.4rem; } }
+  @media (max-width: 520px) { .r-menu dl { grid-template-columns: 1fr; gap: 1.75rem; } }
 </style>

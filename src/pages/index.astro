@@ -336,7 +336,10 @@ const cards = homeOrder.map((id) => work.find((w) => w.id === id)!).map((w, i) =
   .b-photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
   .b-photo-low { margin-top: 3rem; }
 
-  .b-recipes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; background: var(--orange); }
+  .b-recipes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; background: var(--ink); color: var(--paper); }
+  .b-recipes strong { color: var(--yellow); font-weight: 600; }
+  .b-recipes .btn-dark, .b-recipes .btn-dark:hover { background: var(--yellow); color: var(--ink); }
+  .b-recipes :focus-visible { outline-color: var(--yellow); }
   .b-recipe-photo { display: block; justify-self: center; width: min(100%, 34rem); border-radius: 50%; overflow: hidden; }
   .b-recipe-photo :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   .b-recipes .b-lead { margin: 1.25rem 0 0; }
